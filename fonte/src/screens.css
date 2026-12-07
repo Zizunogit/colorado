@@ -252,7 +252,9 @@
 .hfz .g2{display:grid;grid-template-columns:1fr 1fr}
 .hfz .g3{display:grid;grid-template-columns:repeat(3,1fr)}
 .hfz .g4{display:grid;grid-template-columns:repeat(4,1fr)}
-.hfz .i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.hfz .i{width:24px;height:24px;fill:currentColor;stroke:none;flex:none}
+/* ícones M3 (Material Symbols, preenchimento): desenho ligado só no .ap-on */
+.i .m3f{display:none}.ap-on .i .m3f{display:inline}.ap-on .i .m3o{display:none}
 .hfz .i.s{width:18px;height:18px}
 .hfz .blobs{position:absolute;left:0;top:0;width:390px;height:420px;z-index:0}
 .hfz .rb{position:absolute;z-index:2}
@@ -267,8 +269,8 @@
 .hfz .hind.w{background:var(--wine)}
 .hfz .sheet{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:44% 44% 0 0 / 40px 40px 0 0;z-index:3}
 .hfz .tt{position:absolute;left:20px;display:flex;flex-direction:column;color:#fff;z-index:2}
-.hfz .tl{font:300 40px/1 Montserrat;letter-spacing:-.03em;color:rgba(255,255,255,.75)}
-.hfz .tb{font:800 40px/1.02 Montserrat;letter-spacing:-.04em}
+.hfz .tl{font:300 36px/1 Montserrat;letter-spacing:-.03em;color:rgba(255,255,255,.75)}
+.hfz .tb{font:800 36px/1.02 Montserrat;letter-spacing:-.04em}
 .hfz .tw{font:800 26px/1.08 Montserrat;letter-spacing:-.03em;color:var(--wine);margin:0}
 .hfz .price{font:800 30px/1 Montserrat;letter-spacing:-.03em;color:var(--wine)}
 .hfz .ln{font:700 15px/1.25 Montserrat;color:var(--deep)}
@@ -276,7 +278,7 @@
 .hfz .pb{font:500 14.5px/1.55 Montserrat;color:var(--ink2);margin:0}
 .hfz .dp{font:800 16px Montserrat;color:var(--deep)}
 .hfz .btn{height:56px;border-radius:999px;background:var(--wine);color:#fff;display:flex;align-items:center;justify-content:center;gap:10px;font:700 16px Montserrat;flex:none}
-.hfz .btn.s2{background:var(--rose);color:var(--wine)}
+.hfz .btn.s2{background:var(--s2bg);color:var(--s2c);box-shadow:var(--s2sh)}
 .hfz .rbtn{width:52px;height:52px;border-radius:50%;background:#fff;color:var(--wine);display:grid;place-items:center;flex:none}
 .hfz .rbtn.sm{width:40px;height:40px}
 .hfz .rbtn.sm .i{width:20px;height:20px}
@@ -309,7 +311,7 @@
 .hfz .oic.sm{width:34px;height:34px;background:var(--rose)}
 .hfz .av{border-radius:50%;overflow:hidden;flex:none;display:block}
 .hfz .okc{border-radius:50%;background:#fff;color:var(--ok);display:grid;place-items:center;flex:none}
-.hfz .okc .i{width:55%;height:55%;stroke-width:2.6}
+.hfz .okc .i{width:55%;height:55%}
 .hfz .pill{display:inline-flex;align-items:center;height:34px;padding:0 16px;border-radius:999px;font:800 14px Montserrat}
 .hfz .pill.gr{background:var(--gray);color:var(--wine)}
 .hfz .toggle{width:52px;height:30px;border-radius:999px;background:var(--red);position:relative;flex:none}
@@ -346,8 +348,8 @@
 .hfz .ticket{background:#fff;border-radius:28px;box-shadow:0 14px 30px -12px rgba(153,33,50,.25);position:relative}
 .hfz .ticket.tghost{position:absolute}
 .hfz .tstack .tghost{inset:0;box-shadow:none;transform-origin:50% 100%}
-.hfz .tstack .tg1{background:rgba(255,255,255,.78);transform:rotate(-3.5deg)}
-.hfz .tstack .tg2{background:rgba(255,255,255,.5);transform:rotate(4deg)}
+.hfz .tstack .tg1{background:rgba(255,255,255,.72);transform:translateY(8px) scale(.95)}
+.hfz .tstack .tg2{background:rgba(255,255,255,.45);transform:translateY(16px) scale(.9)}
 .hfz .tkh{position:relative;height:150px;border-radius:28px 28px 0 0;overflow:hidden;color:#fff}
 .hfz .tkk{font:700 11px Montserrat;opacity:.9}
 .hfz .tkp{font:700 11px Montserrat;background:rgba(255,247,244,.22);padding:3px 9px;border-radius:999px}
@@ -377,7 +379,7 @@
 .hfz .code{display:flex;gap:8px}.hfz .code span{flex:1;height:58px;border-radius:16px;box-shadow:inset 0 0 0 1.5px var(--line);display:grid;place-items:center;font:800 24px Montserrat;color:var(--deep)}.hfz .code .cur{box-shadow:inset 0 0 0 2px var(--red)}
 .hfz .kpad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.hfz .kpad span{height:52px;border-radius:16px;background:var(--soft);display:grid;place-items:center;font:700 20px Montserrat;color:var(--deep)}.hfz .kpad span:empty{background:none}
 .hfz .srch{flex:1;height:52px;border-radius:999px;background:#fff;display:flex;align-items:center;gap:10px;padding:0 18px;color:var(--ink2);font:500 14px Montserrat}.hfz .srch .i{color:var(--wine)}
-.hfz .chip{gap:6px;white-space:nowrap}.hfz .chip .i{width:16px;height:16px;stroke-width:2.6}
+.hfz .chip{gap:6px;white-space:nowrap}.hfz .chip .i{width:16px;height:16px}
 .hfz .chip.onw{background:#fff;border-color:#fff;color:var(--wine);font-weight:800}/* sobre o vermelho, o chip não escolhido é só contorno (pedido do Mestre, 02/12) */
 .hfz .chip.onr{background:transparent;border-color:rgba(255,255,255,.6);color:#fff}
 .hfz .pixc{display:flex;flex-direction:column;gap:2px;background:var(--soft);border-radius:18px;padding:12px 16px;box-shadow:inset 0 0 0 1.5px var(--line)}.hfz .pixc b{font:700 14px Montserrat;color:var(--deep);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -430,16 +432,16 @@
 /* UX · Meus ingressos e portão (I06, J07, J08, J09, J10) */
 /* janela que sobe de baixo (I06) */
 .hfz .ux-dim{position:absolute;inset:0;background:rgba(77,15,26,.62);z-index:20}
-.hfz .ux-jan{position:absolute;left:0;right:0;bottom:0;background:#FFF7F4;border-radius:32px 32px 0 0;z-index:21;padding:26px 20px 34px;display:flex;flex-direction:column;gap:12px;box-shadow:0 -12px 30px -10px rgba(77,15,26,.45)}
+.hfz .ux-jan{position:absolute;left:0;right:0;bottom:0;background:var(--soft);border-radius:32px 32px 0 0;z-index:21;padding:26px 20px 34px;display:flex;flex-direction:column;gap:12px;box-shadow:0 -12px 30px -10px rgba(77,15,26,.45)}
 .hfz .ux-grab{position:absolute;left:50%;top:10px;width:44px;height:5px;margin-left:-22px;border-radius:3px;background:rgba(153,33,50,.25)}
-.hfz .ux-jan .perf i,.hfz .ux-onw .perf i{background:#FFF7F4}
+.hfz .ux-jan .perf i,.hfz .ux-onw .perf i{background:var(--soft)}
 .hfz .ux-jan .ticket{box-shadow:0 10px 26px -12px rgba(153,33,50,.35)}
 .hfz .ux-x{width:44px;height:44px;border-radius:50%;background:var(--rose);color:var(--wine);display:grid;place-items:center;flex:none}
 .hfz .ux-x .i{width:20px;height:20px}
 .hfz .hind.ux-top{z-index:22}
 /* status do ingresso */
 .hfz .ux-st{display:inline-flex;align-items:center;gap:5px;height:28px;padding:0 11px;border-radius:999px;font:700 11.5px Montserrat;white-space:nowrap;flex:none}
-.hfz .ux-st .i{width:14px;height:14px;stroke-width:2.4}
+.hfz .ux-st .i{width:14px;height:14px}
 .hfz .ux-st.on{background:var(--wine);color:#fff}
 .hfz .ux-st.on i{width:7px;height:7px;border-radius:50%;background:var(--light)}
 .hfz .ux-st.sale{background:var(--rose);color:var(--wine)}
@@ -452,8 +454,8 @@
 .hfz .ux-dt b{font:800 20px/1 Montserrat;color:var(--wine)}
 .hfz .ux-dt span{font:700 10px Montserrat;color:var(--ink2);margin-top:2px}
 /* QR no portão (J08) */
-.hfz .ux-route{display:flex;align-items:center;justify-content:center;gap:12px;color:#fff;font:800 40px/1 Montserrat;letter-spacing:-.04em}
-.hfz .ux-route .i{width:32px;height:32px;stroke-width:2.6;opacity:.85}
+.hfz .ux-route{display:flex;align-items:center;justify-content:center;gap:12px;color:#fff;font:800 36px/1 Montserrat;letter-spacing:-.04em}
+.hfz .ux-route .i{width:32px;height:32px;opacity:.85}
 .hfz .ux-qrc{position:absolute;left:50%;width:250px;margin-left:-125px;background:#fff;border-radius:30px;padding:20px;box-sizing:border-box;z-index:2}
 .hfz .ux-qrtab{position:absolute;left:50%;width:172px;margin-left:-86px;height:42px;background:#fff;border-radius:0 0 20px 20px;display:flex;align-items:center;justify-content:center;gap:8px;font:700 14px Montserrat;color:var(--wine);z-index:2}
 .hfz .ux-qrtab .i{width:18px;height:18px}
@@ -472,7 +474,7 @@
 .hfz .ux-mt .r{flex:1;padding:12px 14px;display:flex;flex-direction:column;gap:2px;border-left:2px dashed var(--line)}
 .hfz .ux-found{display:flex;align-items:center;gap:12px;background:var(--rose);border-radius:20px;padding:10px 14px}
 .hfz .ux-okm{width:28px;height:28px;border-radius:50%;background:var(--ok);color:#fff;display:grid;place-items:center;flex:none}
-.hfz .ux-okm .i{width:16px;height:16px;stroke-width:2.8}
+.hfz .ux-okm .i{width:16px;height:16px}
 .hfz .ux-warn{display:flex;gap:10px;align-items:flex-start;background:var(--soft);border-radius:18px;padding:12px 14px;box-shadow:inset 0 0 0 1.5px var(--line)}
 .hfz .ux-warn .i{color:var(--wine);width:20px;height:20px;margin-top:1px}
 .hfz .ux-warn p{margin:0;font:600 13px/1.45 Montserrat;color:var(--deep)}
@@ -490,8 +492,8 @@
 
 /* ---- motion.css ---- */
 .hfz .mo-tkh{height:100px}
-.hfz .mo-kv{padding:20px 22px;grid-template-columns:.8fr 1.4fr 1fr}
-.hfz .mo-kv b{font-size:18px}
+.hfz .mo-tkv{padding:16px 22px 18px;grid-template-columns:.8fr 1.4fr 1fr}
+.hfz .mo-tkv b{font-size:18px}
 .hfz .mo-stub{gap:14px;padding:16px 22px 18px}
 .hfz .mo-fam .av{border:2.5px solid var(--rose)}
 .hfz .mo-fam .av+.av{margin-left:-10px}
@@ -527,7 +529,7 @@
 .hfz .ui-cv{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .hfz .ui-cv b{font:800 14px Montserrat;color:var(--deep);padding-left:12px;display:flex;align-items:center;min-height:20px}
 .hfz .ui-cv b.no{color:var(--ink2);font-weight:600}
-.hfz .ui-cv .i{width:18px;height:18px;color:var(--red);stroke-width:2.6}
+.hfz .ui-cv .i{width:18px;height:18px;color:var(--red)}
 .hfz .ui-cv .ui-on{color:var(--wine)}
 .hfz .ui-cc{position:absolute;left:24px;right:24px;background:#fff;border-radius:28px;box-shadow:0 14px 30px -12px rgba(77,15,26,.35);z-index:2}
 .hfz .ui-cch{position:relative;border-radius:28px 28px 0 0;overflow:hidden;color:#fff;padding:16px 18px 18px}
@@ -635,14 +637,14 @@
 .hfz .ds-lic .col{min-width:0}
 .hfz .ds-lic b{font:700 13.5px/1.2 Montserrat;color:#4D0F1A;white-space:nowrap}
 .hfz .ds-lic span:not(.ds-lici):not(.ds-selo){font:800 15px/1.25 Montserrat;color:#992132;white-space:nowrap}
-.hfz .ds-lici{position:relative;width:40px;height:40px;border-radius:50%;background:#FCE3E3;color:#992132;display:grid;place-items:center;flex:none}
+.hfz .ds-lici{position:relative;width:40px;height:40px;border-radius:50%;background:var(--rose);color:#992132;display:grid;place-items:center;flex:none}
 .hfz .ds-lici .i{width:22px;height:22px}
 .hfz .ds-selo{position:absolute;right:-5px;bottom:-4px;width:20px;height:20px;border-radius:50%;background:#E30513;border:2px solid #fff;display:grid;place-items:center;color:#fff;box-sizing:content-box}
-.hfz .ds-selo .i{width:12px;height:12px;stroke-width:2.6}
+.hfz .ds-selo .i{width:12px;height:12px}
 
 /* L02 · Produto */
-.hfz .ds-socio{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 12px;border-radius:999px;background:#FCE3E3;color:#992132;font:700 12.5px Montserrat;align-self:flex-start;white-space:nowrap}
-.hfz .ds-socio .i{width:14px;height:14px;stroke-width:2.4}
+.hfz .ds-socio{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 12px;border-radius:999px;background:var(--rose);color:#992132;font:700 12.5px Montserrat;align-self:flex-start;white-space:nowrap}
+.hfz .ds-socio .i{width:14px;height:14px}
 .hfz .ds-lab{margin:18px 0 10px}
 .hfz .ds-fon{box-shadow:inset 0 0 0 2px #992132}
 .hfz .ds-caret{display:inline-block;width:2px;height:17px;background:#E30513;margin-left:2px;vertical-align:-3px;border-radius:1px}
@@ -727,7 +729,7 @@
 .hfz .wr-ts{display:flex;gap:14px;position:relative;padding-bottom:14px}
 .hfz .wr-ts:last-child{padding-bottom:0}
 .hfz .wr-ts>i{width:22px;height:22px;border-radius:50%;border:2px solid var(--line);background:#fff;flex:none;display:grid;place-items:center;z-index:1;color:#fff;box-sizing:border-box}
-.hfz .wr-ts>i .i{width:14px;height:14px;stroke-width:3}
+.hfz .wr-ts>i .i{width:14px;height:14px}
 .hfz .wr-ts::before{content:"";position:absolute;left:10px;top:22px;bottom:0;width:2px;background:var(--line)}
 .hfz .wr-ts:last-child::before{display:none}
 .hfz .wr-ts.ok>i{background:var(--red);border-color:var(--red)}
@@ -758,7 +760,7 @@
 .hfz .dev-qsn.w b{font-size:46px;letter-spacing:-.04em}
 .hfz .dev-qmode{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 12px;border-radius:999px;background:var(--wine);color:#fff;font:700 13px Montserrat;white-space:nowrap;align-self:flex-start}
 .hfz .dev-qmode.r{background:#fff;color:var(--wine)}
-.hfz .dev-qmode .i{width:16px;height:16px;stroke-width:2.4}
+.hfz .dev-qmode .i{width:16px;height:16px}
 .hfz .dev-qcard .dev-qmode{align-self:flex-end}
 .hfz .dev-qcard .dev-qmode.r{background:var(--rose)}
 .hfz .dev-qt{display:inline-flex;align-items:center;gap:5px;font:600 12.5px Montserrat;color:var(--ink2)}
@@ -768,7 +770,7 @@
 .hfz .dev-qit li b{width:26px;height:26px;border-radius:50%;background:var(--rose);color:var(--wine);display:grid;place-items:center;font:800 14px Montserrat;flex:none}
 .hfz .dev-qpay span{font:500 12.5px Montserrat;color:var(--ink2)}
 .hfz .dev-qpay b{display:inline-flex;align-items:center;gap:4px;font:800 13px Montserrat;color:var(--wine)}
-.hfz .dev-qpay b .i{width:16px;height:16px;stroke-width:2.8;color:var(--ok)}
+.hfz .dev-qpay b .i{width:16px;height:16px;color:var(--ok)}
 .hfz .dev-qrow{display:flex;align-items:center;gap:12px;min-height:68px;padding:8px 10px 8px 16px;border-radius:22px;background:rgba(255,255,255,.08);color:#fff}
 .hfz .dev-qsub{font:500 12.5px Montserrat;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hfz .dev-qgo{width:52px;height:52px;border-radius:50%;background:#fff;color:var(--wine);display:grid;place-items:center;flex:none}
@@ -777,7 +779,7 @@
 
 /* ---- motion.css ---- */
 .hfz .mo-sign{position:absolute;right:30px;top:146px;width:72px;height:72px;border-radius:22px;background:#fff;color:var(--wine);display:grid;place-items:center;transform:rotate(8deg);z-index:2}
-.hfz .mo-sign .i{width:40px;height:40px;stroke-width:2.4}
+.hfz .mo-sign .i{width:40px;height:40px}
 .hfz .mo-game{position:absolute;left:20px;right:20px;top:232px;padding:12px 16px;gap:12px;border-radius:24px}
 .hfz .mo-spot{padding:10px 14px;min-height:62px;box-sizing:border-box}
 .hfz .mo-pr{font:800 16px Montserrat;color:var(--wine);letter-spacing:-.02em}
@@ -788,7 +790,7 @@
 .hfz .mo-place{left:0;right:0;top:126px;color:#fff;font:800 32px/1 Montserrat;letter-spacing:-.04em}
 .hfz .mo-qrc{position:absolute;left:50%;width:240px;margin-left:-120px;background:#fff;border-radius:30px;padding:22px;box-sizing:border-box;z-index:2}
 .hfz .mo-qp{left:50%;top:50%;transform:translate(-50%,-50%);width:48px;height:48px;border-radius:14px;background:var(--wine);color:#fff;display:grid;place-items:center;box-shadow:0 0 0 6px #fff}
-.hfz .mo-qp .i{width:28px;height:28px;stroke-width:2.4}
+.hfz .mo-qp .i{width:28px;height:28px}
 .hfz .mo-qrtab{position:absolute;left:50%;width:196px;margin-left:-98px;height:44px;background:#fff;border-radius:0 0 20px 20px;display:flex;align-items:center;justify-content:center;gap:8px;font:700 14px Montserrat;color:var(--wine);z-index:2}
 .hfz .mo-qrtab .i{width:18px;height:18px}
 .hfz .mo-kv{position:absolute;left:20px;right:20px;display:grid;grid-template-columns:1fr 1fr;gap:12px 14px;background:rgba(77,15,26,.36);border-radius:24px;padding:14px 18px;color:#fff}
@@ -816,7 +818,7 @@
 .hfz .ds5-falta{font:600 12.5px Montserrat;color:#575756;padding:2px 6px 0}
 .hfz .ds5-falta.ok{color:#992132;font-weight:800}
 .hfz .ds5-lbl{font:700 12px Montserrat;color:#575756;margin:14px 0 6px;letter-spacing:.02em}
-.hfz .chip.ds5-inc{height:36px;padding:0 12px;background:#FFF7F4;border-color:#EEDCDC;color:#4D0F1A;font:700 12.5px Montserrat}
+.hfz .chip.ds5-inc{height:36px;padding:0 12px;background:var(--soft);border-color:var(--line);color:#4D0F1A;font:700 12.5px Montserrat}
 .hfz .chip.ds5-inc .i{width:15px;height:15px;color:#992132}
 .hfz .ds5-saldo{display:flex;align-items:center;flex-wrap:wrap;justify-content:center;column-gap:8px;margin:14px 0 14px;font:600 12.5px Montserrat;color:#575756}
 .hfz .ds5-saldo b{font:800 14px Montserrat;color:#992132}
@@ -839,7 +841,7 @@
 .hfz .ux5-stp{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
 .hfz .ux5-stp span{display:inline-flex;align-items:center;gap:5px;height:26px;padding:0 10px;border-radius:999px;font:700 11.5px Montserrat;background:var(--soft);color:var(--ink2);border:1.5px dashed rgba(153,33,50,.28)}
 .hfz .ux5-stp span.ok{background:var(--rose);border:1.5px solid var(--rose);color:var(--wine)}
-.hfz .ux5-stp .i{width:13px;height:13px;stroke-width:2.8}
+.hfz .ux5-stp .i{width:13px;height:13px}
 .hfz .ux5-quiz{display:flex;align-items:center;gap:14px;border-radius:24px;padding:14px 16px;background:var(--rose);color:var(--wine)}
 .hfz .ux5-quiz .ux5-qi{width:48px;height:48px;border-radius:16px;background:#fff;display:grid;place-items:center;flex:none;color:var(--red)}
 /* bolão */
@@ -867,7 +869,7 @@
 .hfz .ui5-hph{width:122px;height:150px;border-radius:22px;overflow:hidden;flex:none}
 .hfz .ui5-hph img,.hfz .ui5-lph img,.hfz .ui5-ith img{width:100%;height:100%;object-fit:cover}
 .hfz .ui5-end{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 11px;border-radius:999px;background:var(--wine);color:#fff;font:700 11.5px Montserrat;align-self:flex-start;white-space:nowrap}
-.hfz .ui5-end .i,.hfz .ui5-tm .i,.hfz .ui5-soc .i{width:14px;height:14px;stroke-width:2.4}
+.hfz .ui5-end .i,.hfz .ui5-tm .i,.hfz .ui5-soc .i{width:14px;height:14px}
 /* P05 · lote na grade */
 .hfz .ui5-lot{background:#fff;border:1.5px solid var(--line);border-radius:26px;padding:8px 8px 12px;display:flex;flex-direction:column;gap:2px}
 .hfz .ui5-lph{position:relative;height:100px;border-radius:20px;overflow:hidden;margin-bottom:8px}
@@ -905,7 +907,7 @@
 .hfz .ui5-path{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .hfz .ui5-path>div{display:flex;flex-direction:column;gap:3px;position:relative}
 .hfz .ui5-path i{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--ok);color:#fff;margin-bottom:4px}
-.hfz .ui5-path i .i{width:16px;height:16px;stroke-width:2.6}
+.hfz .ui5-path i .i{width:16px;height:16px}
 .hfz .ui5-path>div:not(:last-child)::after{content:"";position:absolute;left:32px;right:-4px;top:12px;height:2px;background:var(--line)}
 .hfz .ui5-path .on i{background:#fff;border:7px solid var(--red)}
 .hfz .ui5-path b{font:700 12.5px/1.25 Montserrat;color:var(--deep)}
@@ -962,7 +964,7 @@
 .hfz .wr5-deal>div.n{background:var(--soft)}
 .hfz .wr5-deal h4{margin:0;font:800 13px Montserrat;color:var(--wine)}
 .hfz .wr5-deal p{margin:0;display:flex;gap:6px;align-items:flex-start;font:600 12px/1.35 Montserrat;color:var(--deep)}
-.hfz .wr5-deal p .i{width:15px;height:15px;stroke-width:2.6;color:var(--wine);margin-top:1px}
+.hfz .wr5-deal p .i{width:15px;height:15px;color:var(--wine);margin-top:1px}
 .hfz .wr5-deal .n p .i{color:var(--ink2)}
 
 /* ---- dev.css ---- */
@@ -1002,7 +1004,7 @@
 .hfz .mo5-ph1{position:absolute;left:20px;right:20px;top:220px;height:124px;border-radius:26px;overflow:hidden;z-index:2}
 .hfz .mo5-ph1 img{width:100%;height:100%;object-fit:cover;object-position:50% 40%}
 .hfz .mo5-ph1 .tag{position:absolute;left:12px;bottom:12px;gap:6px}
-.hfz .mo5-ph1 .tag .i{width:15px;height:15px;stroke-width:2.4}
+.hfz .mo5-ph1 .tag .i{width:15px;height:15px}
 .hfz .mo5-days{gap:8px}
 .hfz .mo5-day{height:72px;border-radius:20px;box-shadow:inset 0 0 0 1.5px var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;color:var(--deep)}
 .hfz .mo5-day span{font:600 11.5px Montserrat;color:var(--ink2)}
@@ -1029,7 +1031,7 @@
 .hfz .ds6-th img{width:100%;height:100%;object-fit:cover}
 .hfz .ds6-dur{position:absolute;right:8px;bottom:8px;font:700 11px Montserrat;color:#fff;background:rgba(77,15,26,.78);padding:3px 8px;border-radius:999px}
 .hfz .ds6-sx{display:inline-flex;align-items:center;gap:4px;height:24px;padding:0 9px;border-radius:999px;background:#fff;color:var(--wine);font:800 11px Montserrat;white-space:nowrap;flex:none}
-.hfz .ds6-sx .i{width:12px;height:12px;stroke-width:2.6}
+.hfz .ds6-sx .i{width:12px;height:12px}
 .hfz .ds6-sx.r{background:var(--rose)}
 .hfz .ds6-sx.w{background:var(--wine);color:#fff}
 .hfz .ds6-th .ds6-sx{position:absolute;left:8px;top:8px}
@@ -1039,15 +1041,27 @@
 .hfz .ds6-rad .oic{background:#fff}
 .hfz .ds6-pl{width:48px;height:48px;border-radius:50%;background:var(--wine);color:#fff;display:grid;place-items:center;flex:none}
 .hfz .ds6-pl.lg{width:84px;height:84px}
-.hfz .ds6-pl.lg .i{width:34px;height:34px;stroke-width:2.4}
+.hfz .ds6-pl.lg .i{width:34px;height:34px}
 .hfz .ds6-ctl{display:flex;flex-direction:column;align-items:center;gap:6px;font:600 11.5px Montserrat;color:var(--ink2)}
 .hfz .ds6-rb{width:56px;height:56px;border-radius:50%;background:var(--rose);color:var(--wine);display:grid;place-items:center;flex:none}
 .hfz .ds6-live{display:flex;align-items:center;gap:10px}
 .hfz .ds6-ao{display:inline-flex;align-items:center;gap:6px;font:800 12px Montserrat;color:var(--red);flex:none}
 .hfz .ds6-ao i{width:8px;height:8px;border-radius:50%;background:var(--red)}
 .hfz .ds6-live .pbar{flex:1}
-.hfz .ds6-cover{position:absolute;left:50%;border-radius:36px;border:6px solid #fff;overflow:hidden;box-sizing:border-box;z-index:1}
-.hfz .ds6-cover img{width:100%;height:100%;object-fit:cover}
+/* Rodada 9 · Rádio (N02): foto em toda a parte vermelha, filtro bordô e folha branca sempre inteira */
+.hfz .r9-sh{--r9h:304px;top:auto;height:var(--r9h)}
+.hfz .r9-foto{position:absolute;left:0;right:0;top:0;bottom:264px;background:var(--deep) 50% 42%/cover no-repeat}
+.hfz .r9-foto::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(77,15,26,.9) 0%,rgba(77,15,26,.66) 24%,rgba(153,33,50,.5) 50%,rgba(77,15,26,.6) 100%)}
+.hfz .r9-foto::after{content:"";position:absolute;inset:0;background:rgba(182,25,24,.22)}
+.hfz .r9-sombra{position:absolute;left:0;right:0;bottom:264px;height:250px;background:linear-gradient(180deg,rgba(77,15,26,0) 0%,rgba(77,15,26,.7) 55%,rgba(77,15,26,.94) 100%);pointer-events:none}
+.hfz .r9-lb{position:absolute;left:22px;right:22px;bottom:316px;z-index:2;color:#fff;display:flex;flex-direction:column;gap:8px}
+.hfz .r9-lb h2{font:800 24px/1.15 Montserrat;margin:0;color:#fff;text-wrap:balance}
+.hfz .r9-lb .s{font:600 13px/1.35 Montserrat;opacity:.95}
+.hfz .r9-lb .row{gap:10px;align-items:center}
+/* v1.14.2: o título padrão (2 linhas) desceu os chips 42 px; a legenda da foto cede antes */
+@media (min-aspect-ratio:39/70){body.mb .hfz .r9-tg{display:none}}
+@media (min-aspect-ratio:39/72){body.mb .hfz .r9-nar{display:none}}
+@media (min-aspect-ratio:39/64){body.mb .hfz .r9-lb{display:none}body.mb .hfz .r9-sh{--r9h:270px}}
 .hfz .ds6-hero{position:relative;height:146px;border-radius:24px;overflow:hidden;flex:none}
 .hfz .ds6-hero img{width:100%;height:100%;object-fit:cover}
 .hfz .ds6-hl{font:800 18px/1.22 Montserrat;letter-spacing:-.02em;color:var(--deep);margin:0}
@@ -1077,7 +1091,7 @@
 .hfz .ux6-nt .ux6-tm{font:600 11.5px Montserrat;color:var(--ink2);white-space:nowrap;display:flex;align-items:center;gap:6px;margin-top:2px}
 .hfz .ux6-nt .ux6-tm i{width:8px;height:8px;border-radius:50%;background:var(--red)}
 .hfz .ux6-act{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;height:28px;padding:0 11px;border-radius:999px;background:var(--rose);color:var(--wine);font:800 12px Montserrat;margin-top:7px;white-space:nowrap}
-.hfz .ux6-act .i{width:14px;height:14px;stroke-width:2.6}
+.hfz .ux6-act .i{width:14px;height:14px}
 /* atendimento */
 .hfz .ux6-pl{position:absolute;left:20px;right:20px;background:#fff;border-radius:30px;padding:16px 16px 16px;z-index:2;display:flex;flex-direction:column;gap:14px}
 .hfz .ux6-pli{width:50px;height:50px;border-radius:50%;background:var(--rose);color:var(--red);display:grid;place-items:center;flex:none}
@@ -1148,7 +1162,7 @@
 .hfz .ui6-big .nb{font:800 21px Montserrat;fill:#fff;letter-spacing:-.06em}
 /* seguir */
 .hfz .ui6-fw{width:44px;height:44px;border-radius:50%;background:var(--rose);color:var(--wine);display:grid;place-items:center;flex:none}
-.hfz .ui6-fw .i{stroke-width:2.6}
+
 .hfz .ui6-fw.on{background:var(--wine);color:#fff}
 /* cartão de atleta */
 .hfz .ui6-pc{background:#fff;border:1.5px solid var(--line);border-radius:24px;padding:12px 12px 14px;display:flex;flex-direction:column;gap:2px;flex:none;box-sizing:border-box}
@@ -1224,7 +1238,7 @@
 .hfz .wr6-ts{display:flex;gap:14px;position:relative;padding-bottom:12px}
 .hfz .wr6-ts:last-child{padding-bottom:0}
 .hfz .wr6-ts>i{width:22px;height:22px;border-radius:50%;border:2px solid var(--line);background:#fff;flex:none;display:grid;place-items:center;z-index:1;color:#fff;box-sizing:border-box}
-.hfz .wr6-ts>i .i{width:14px;height:14px;stroke-width:3}
+.hfz .wr6-ts>i .i{width:14px;height:14px}
 .hfz .wr6-ts::before{content:"";position:absolute;left:10px;top:22px;bottom:0;width:2px;background:var(--line)}
 .hfz .wr6-ts:last-child::before{display:none}
 .hfz .wr6-ts.ok>i{background:var(--red);border-color:var(--red)}
@@ -1245,7 +1259,7 @@
 .hfz .wr6-cal .wr6-ts:last-child{padding-bottom:0}
 .hfz .wr6-sub{position:absolute;left:20px;color:#fff;font:600 15px Montserrat;z-index:2}
 .hfz .wr6-vc{position:absolute;left:20px;right:20px;background:#fff;border-radius:28px;padding:16px 18px 16px;z-index:2;display:flex;flex-direction:column;gap:0}
-.hfz .wr6-vcl{border-top:2px dashed #EEDCDC;margin:14px -18px 0}
+.hfz .wr6-vcl{border-top:2px dashed var(--line);margin:14px -18px 0}
 .hfz .wr6-kv{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;padding:14px 0 12px}
 .hfz .wr6-kv span{display:block;font:700 9.5px Montserrat;letter-spacing:.06em;text-transform:uppercase;color:var(--ink2)}
 .hfz .wr6-kv b{font:800 15px/1.3 Montserrat;color:var(--deep);white-space:nowrap}
@@ -1256,7 +1270,7 @@
 .hfz .wr6-chl{text-align:left;font-size:13px;min-height:32px;display:flex;align-items:center;margin-top:auto;padding-top:4px}
 .hfz .wr6-chips{display:flex;gap:8px;overflow:hidden}
 .hfz .chip.wr6-dc{height:44px;padding:0 12px;font:700 13px Montserrat;color:var(--wine);flex:none;justify-content:center}
-.hfz .chip.wr6-dc .i{width:17px;height:17px;stroke-width:2.2}
+.hfz .chip.wr6-dc .i{width:17px;height:17px}
 /* tela de bloqueio */
 .hfz .wr6-nts{position:absolute;left:16px;right:16px;display:flex;flex-direction:column;gap:10px;z-index:3}
 .hfz .wr6-nt{background:rgba(255,247,244,.94);border-radius:22px;padding:13px 16px 14px;display:flex;flex-direction:column;gap:3px;position:relative;z-index:2}
@@ -1353,8 +1367,7 @@
 .hfz .ds7-sq>img{width:100%;height:100%;object-fit:cover}
 .hfz .ds7-vis{position:absolute;right:6px;bottom:6px;width:26px;height:26px;border-radius:50%;background:#fff;color:var(--wine);display:grid;place-items:center}
 .hfz .ds7-vis .i{width:15px;height:15px}
-.hfz .ds7-sq.mod>img{opacity:.45}
-.hfz .ds7-modt{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;gap:4px;font:800 12px Montserrat;color:var(--wine)}
+.hfz .ds7-sq.mod .ds7-vis{background:#992132;color:#fff}
 /* A · nova memória */
 .hfz .ds7-ttl{position:absolute;left:0;right:0;text-align:center;font:800 18px Montserrat;color:#fff;z-index:2;pointer-events:none}
 .hfz .ds7-pub{height:44px;padding:0 18px;border-radius:999px;background:#fff;color:var(--wine);font:800 14px Montserrat;display:inline-flex;align-items:center}
@@ -1383,7 +1396,6 @@
 .hfz .ds7-pill{display:inline-flex;align-items:center;gap:5px;height:30px;padding:0 11px;border-radius:999px;background:var(--rose);color:var(--wine);font:700 12px Montserrat;flex:none}
 .hfz .ds7-pill .i{width:14px;height:14px}
 .hfz .ds7-photo{display:block;width:calc(100% + 44px);margin:0 -22px;height:auto}
-.hfz .ds7-photo.mod{opacity:.45}
 .hfz .ds7-acts{display:flex;align-items:center;gap:4px;margin:-4px -10px 0}
 .hfz .ds7-acts span{width:44px;height:44px;display:grid;place-items:center;color:var(--wine)}
 .hfz .ds7-acts span.r{margin-left:auto}
@@ -1414,3 +1426,414 @@
 .hfz .pw-rules .i{width:16px;height:16px;padding:2px;border-radius:50%;box-shadow:inset 0 0 0 1.5px #C9B5B5;color:transparent}
 .hfz .pw-rules .ok{color:var(--deep)}
 .hfz .pw-rules .ok .i{background:var(--ok);box-shadow:none;color:#fff}
+
+/* ===== Rodadas 10 e 11 · telas novas aprovadas (03/12/2026) ===== */
+/* R10 · L06 Pagamento da loja (A) */
+.hfz .ds10-step{height:36px;padding:0 14px;border-radius:999px;border:1.5px solid rgba(255,255,255,.6);color:#fff;font:700 12.5px Montserrat;display:inline-flex;align-items:center}
+.hfz .ds10-th{display:block;position:relative;overflow:hidden;border-radius:18px;background:linear-gradient(180deg,#FFF7F4 0%,#FCE3E3 100%);flex:none}
+.hfz .ds10-th img{position:absolute;left:50%;top:7%;width:90%;transform:translateX(-50%) rotate(4deg)}
+.hfz .ds10-fan{position:absolute;right:24px;top:120px;width:150px;height:112px;z-index:2}
+.hfz .ds10-fan .ds10-th{position:absolute;width:76px;height:88px;border:3px solid #fff;box-shadow:0 12px 22px -12px rgba(77,15,26,.55)}
+.hfz .ds10-fan .f3{right:0;top:4px;transform:rotate(9deg)}
+.hfz .ds10-fan .f2{right:34px;top:0;transform:rotate(-2deg)}
+.hfz .ds10-fan .f1{right:68px;top:10px;transform:rotate(-11deg)}
+.hfz .ds10-n{position:absolute;right:-6px;top:-8px;width:30px;height:30px;border-radius:50%;background:#fff;color:var(--red);display:grid;place-items:center;font:800 14px Montserrat;box-shadow:0 0 0 2px var(--red);z-index:2}
+.hfz .ds10-pm{min-height:64px}
+.hfz .ds10-fast{height:22px;padding:0 9px;border-radius:999px;background:var(--wine);color:#fff;font:700 11px Montserrat;display:inline-flex;align-items:center;white-space:nowrap}
+.hfz .ds10-off{display:flex;align-items:center;gap:12px;padding:10px 10px 10px 14px;border-radius:22px;background:var(--soft);border:1.5px dashed var(--line);min-height:64px}
+.hfz .ds10-off .oic{background:#fff;color:var(--ink2)}
+.hfz .ds10-add{display:inline-flex;align-items:center;gap:4px;height:44px;padding:0 12px;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 1.5px var(--line);font:700 12.5px Montserrat;color:var(--wine);white-space:nowrap;flex:none}
+.hfz .ds10-sum{background:var(--soft);border-radius:20px;padding:6px 16px;box-shadow:inset 0 0 0 1.5px var(--line)}
+.hfz .ds10-sr{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:36px;font:500 13.5px Montserrat;color:var(--ink2)}
+.hfz .ds10-sr+.ds10-sr{border-top:1px solid var(--line)}
+.hfz .ds10-sr b{font:800 14px Montserrat;color:var(--deep)}
+.hfz .ds10-sr b.ds10-free{color:var(--wine)}
+/* ===== v1.11 · Pagamento único (papel pag): janela J05/L06 e cartão C06–C08 ===== */
+.hfz .pg-win{background:#fff;padding:12px 22px 30px;gap:0;max-height:calc(100% - 56px)}
+.hfz .pg-win .ds-grab{margin-bottom:10px}
+.hfz .pg-hd{gap:12px;align-items:flex-start}
+.hfz .pg-tit{font:800 20px/1.15 Montserrat;letter-spacing:-.02em;color:var(--deep)}
+.hfz .pg-hd .pa{margin-top:2px}
+.hfz .pg-sum{margin:12px 0 6px;background:var(--soft);border-radius:20px;padding:4px 16px;box-shadow:inset 0 0 0 1.5px var(--line);flex:none}
+.hfz .pg-sr{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:34px;font:500 13.5px Montserrat;color:var(--ink2)}
+.hfz .pg-sr span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hfz .pg-sr b{font:700 13.5px Montserrat;color:var(--deep);white-space:nowrap}
+.hfz .pg-sr b.pg-free{color:var(--wine)}
+.hfz .pg-sr+.pg-sr{border-top:1px solid var(--line)}
+.hfz .pg-sr.pg-tot{min-height:48px}
+.hfz .pg-sr.pg-tot span{font:700 14px Montserrat;color:var(--deep)}
+.hfz .pg-sr.pg-tot b.price{font-size:26px;color:var(--wine)}
+.hfz .pg-bd{gap:8px}
+.hfz .pg-sc{gap:8px;overflow:auto;min-height:0;flex:1 1 auto;margin:0 -4px;padding:0 4px 4px}
+.hfz .pg-ft{flex:none;padding-top:14px}
+.hfz .pg-exp{white-space:nowrap}.hfz .pg-exp b{color:var(--red);font-weight:800}
+.hfz .pg-lks{justify-content:space-between;gap:12px}
+.hfz .pg-lks .lnk{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-size:13.5px}
+.hfz .pg-pill{gap:6px}.hfz .pg-pill .i{width:16px;height:16px}.hfz .pg-pill b{font:800 13px Montserrat}
+.hfz .pg-de{margin-bottom:2px}
+.hfz .opt.pg-k{min-height:64px}
+.hfz .lr.pg-outro{min-height:56px;cursor:pointer}
+.hfz .pg-parc{flex-wrap:nowrap}.hfz .pg-parc .chip{height:44px;flex:none}
+.hfz .pg-bank{position:absolute;left:20px;right:20px;display:flex;align-items:center;gap:14px;background:#fff;border-radius:24px;padding:16px 18px;z-index:2}
+.hfz .pg-bank .oic{background:var(--rose)}
+.hfz .pg-wait{display:inline-flex;align-items:center;gap:4px;margin-top:6px;font:700 12.5px Montserrat;color:#1F6B45}
+.hfz .pg-wait i{width:6px;height:6px;border-radius:50%;background:#2E8B57}
+.hfz .pg-wait i:nth-child(3){margin-right:4px}
+@media (prefers-reduced-motion:no-preference){.hfz .pg-wait i{animation:pgdot 1.2s infinite ease-in-out}.hfz .pg-wait i:nth-child(2){animation-delay:.2s}.hfz .pg-wait i:nth-child(3){animation-delay:.4s}}
+@keyframes pgdot{0%,80%,100%{opacity:.25}40%{opacity:1}}
+.hfz .lnk.pg-pix8{display:flex;align-items:center;justify-content:center;min-height:44px;font-size:13.5px}
+.hfz .ui10-cc.pg-cc{height:120px;padding:14px 18px}
+.hfz .pg-parc{overflow-x:auto}
+/* R10 · C04 Comprovante (B) e C05 Cartões e Pix */
+.hfz .ui10-tp{font:800 18px Montserrat;color:#fff;align-self:center}
+.hfz .ui10-slip{position:absolute;left:20px;right:20px;background:#fff;border-radius:28px;z-index:2;box-shadow:0 14px 30px -12px rgba(77,15,26,.4)}
+.hfz .ui10-sh{padding:20px 20px 22px}
+.hfz .ui10-kv2{display:grid;grid-template-columns:1fr 1fr;gap:16px 14px;padding:22px 20px}
+.hfz .ui10-kv2 span{display:block;font:700 9.5px Montserrat;text-transform:uppercase;letter-spacing:.06em;color:var(--ink2);margin-bottom:3px}
+.hfz .ui10-kv2 b{font:800 15px Montserrat;color:var(--deep)}
+.hfz .ui10-stb{background:var(--rose);border-radius:0 0 28px 28px;padding:16px 16px 16px 20px;display:flex;align-items:center;gap:12px}
+.hfz .ui10-stb b{font:800 17px Montserrat;letter-spacing:.06em;color:var(--deep)}
+.hfz .ui10-cp{width:44px;height:44px;border-radius:50%;background:var(--rose);color:var(--wine);display:grid;place-items:center;flex:none}
+.hfz .ui10-cp.w{background:#fff}
+.hfz .ui10-out{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.7)}
+.hfz .ui10-note{position:absolute;left:20px;right:20px;margin:0;text-align:center;font:600 13.5px Montserrat;color:#fff;z-index:2}
+.hfz .ui10-cc{position:absolute;left:20px;right:20px;height:142px;border-radius:24px;background:linear-gradient(135deg,#992132 0%,#4D0F1A 100%);color:#fff;padding:18px 20px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 18px 30px -14px rgba(77,15,26,.6),inset 0 0 0 1.5px rgba(255,255,255,.18);z-index:2}
+.hfz .ui10-chip{width:40px;height:30px;border-radius:8px;background:linear-gradient(135deg,var(--rose),var(--line))}
+.hfz .ui10-cct{height:28px;padding:0 12px;border-radius:999px;background:rgba(255,255,255,.18);display:inline-flex;align-items:center;font:700 12px Montserrat}
+.hfz .ui10-ccn{font:800 19px Montserrat;letter-spacing:.1em}
+.hfz .ui10-ccl{font:700 11.5px Montserrat;letter-spacing:.08em;opacity:.9}
+.hfz .ui10-tg .tgl{border-bottom:0;padding:4px 0}
+.hfz .ui10-ls .lr:last-child{border-bottom:0}
+/* R10 · E08 Nova senha e U10 Senha e biometria (A) */
+.hfz .ux10-hint{align-items:flex-start;line-height:1.4}
+.hfz .ux10-hint .i{margin-top:1px;flex:none}
+.hfz .ux10-st{position:absolute;left:20px;right:20px;gap:8px;flex-wrap:wrap;z-index:2}
+.hfz .ux10-pl{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:999px;background:rgba(255,255,255,.18);color:#fff;font:700 12px Montserrat;white-space:nowrap}
+.hfz .ux10-pl .i{width:16px;height:16px}
+.hfz .ux10-h{font-size:18px}
+.hfz .ux10-h2{margin-top:18px}
+.hfz .ux10-bio .tgl{padding:12px 0}
+.hfz .ux10-dv{display:flex;align-items:center;gap:12px;padding:10px 0;min-height:64px;border-bottom:1px solid var(--line)}
+.hfz .ux10-dv:last-of-type{border-bottom:0}
+.hfz .ux10-dv .tag{align-self:center}
+.hfz .ux10-out{height:44px;padding:0 18px;font-size:14px}
+.hfz .ux10-nf{margin-top:8px}
+/* R10 · U09 Meus dados (A) */
+.hfz .dev10-hint{align-items:flex-start;line-height:1.4}
+.hfz .dev10-hint .i{margin-top:1px}
+.hfz .dev10-sec{display:flex;align-items:center;gap:10px;margin-top:6px}
+.hfz .dev10-sec b{font:800 18px/1.1 Montserrat;letter-spacing:-.02em;color:var(--wine)}
+.hfz .dev10-it{gap:8px}
+.hfz .dev10-why{display:flex;align-items:flex-start;gap:6px;margin:0;padding:0 4px;font:500 12.5px/1.4 Montserrat;color:var(--ink2)}
+.hfz .dev10-why .i{width:15px;height:15px;margin-top:1.5px;color:var(--wine)}
+.hfz .dev10-cpf{background:var(--soft);box-shadow:inset 0 0 0 1.5px var(--line);border-radius:18px;min-height:58px;padding:7px 8px 7px 14px;display:flex;align-items:center;gap:10px}
+.hfz .dev10-cpf small{font:600 11px Montserrat;color:var(--ink2)}
+.hfz .dev10-cpf b{font:600 15px Montserrat;color:var(--deep);letter-spacing:.02em;white-space:nowrap}
+.hfz .dev10-lk{color:var(--wine);display:grid;place-items:center}
+.hfz .dev10-cpf .dev10-a,.hfz .dev10-cpf .dev10-s2{display:none}
+.hfz .dev10-cpf:has(.dev10-cpfv:checked) .dev10-a,.hfz .dev10-cpf:has(.dev10-cpfv:checked) .dev10-s2{display:inline-flex}
+.hfz .dev10-cpf:has(.dev10-cpfv:checked) .dev10-m,.hfz .dev10-cpf:has(.dev10-cpfv:checked) .dev10-s1{display:none}
+.hfz .dev10-show{position:relative;height:44px;padding:0 14px;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 1.5px var(--line);color:var(--wine);font:700 13px Montserrat;display:inline-flex;align-items:center;cursor:pointer;flex:none}
+.hfz .dev10-show span{align-items:center;gap:6px}
+.hfz .dev10-show .dev10-s1{display:inline-flex}
+.hfz .dev10-show .i{width:16px;height:16px}
+.hfz .dev10-cpfv{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+.hfz .dev10-show:focus-within{box-shadow:inset 0 0 0 2px var(--wine)}
+.hfz .dev10-priv{margin-top:2px;padding:4px 14px;border-radius:20px;background:var(--soft)}
+.hfz .dev10-priv .lr{border-bottom:0;min-height:52px}
+/* gênero numa lista (r11-d7): o mesmo campo no cadastro (E03) e em Meus dados (U09) */
+.hfz .ap-gsel{cursor:pointer}
+.hfz .ap-gsel small{font:600 11px Montserrat;color:var(--ink2)}
+.hfz .ap-gsel select{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;border:0;padding:0;margin:0}
+.hfz .ap-gsel .fic{color:var(--wine)}
+.hfz .ap-gsel .fic .i{transform:rotate(90deg)}
+.hfz .ap-gsel.on .fic .i{transform:rotate(-90deg)}
+.hfz .ap-gsel:focus-within{box-shadow:inset 0 0 0 2px var(--wine)}
+/* R10 · I07 Ajustes de notificação (A) */
+.hfz .wr10-perm{position:absolute;left:20px;right:20px;z-index:2;background:#fff;border-radius:24px;padding:12px 14px 12px 12px;display:flex;align-items:center;gap:12px}
+.hfz .wr10-perm .oic{background:var(--rose)}
+.hfz .wr10-hd{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:2px 10px;margin:18px 0 4px}
+.hfz .wr10-sv{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 12px;border-radius:999px;background:var(--rose);color:var(--wine);font:700 12px Montserrat}
+.hfz .wr10-sv .i{width:14px;height:14px}
+.hfz .wr10-hd:first-child{margin-top:0}
+.hfz .wr10-hd .tw{font-size:19px}
+.hfz .tgl.wr10-tg{min-height:58px;padding:8px 0;cursor:pointer}
+.hfz .wr10-note{display:flex;align-items:flex-start;gap:8px;margin:12px 0 0;color:#575756}
+.hfz .wr10-note .i{color:var(--wine);margin-top:1px}
+.hfz .wr10-hrs{gap:10px;margin:12px 0 2px}
+.hfz .wr10-hr{min-height:56px;border-radius:18px;box-shadow:inset 0 0 0 1.5px var(--line);padding:8px 16px;display:flex;align-items:center;gap:10px;color:var(--wine)}
+.hfz .wr10-hr small{font:600 11px Montserrat;color:#575756}
+.hfz .wr10-hr b{font:700 16px Montserrat;color:var(--deep)}
+/* R11 · d3 Sair (A): "Tua conta" no fim do Mais e a janela */
+.hfz .wr11-sep{display:flex;align-items:center;gap:10px;margin:26px 0 12px;font:700 12px Montserrat;color:var(--ink2);letter-spacing:.02em}
+.hfz .wr11-sep::after{content:"";flex:1;height:1px;background:var(--line)}
+.hfz .wr11-out{display:flex;align-items:center;gap:12px;min-height:64px;padding:10px 16px 10px 12px;border-radius:22px;border:1.5px solid var(--line);background:#fff;cursor:pointer}
+.hfz .wr11-out b{font:800 15px Montserrat;color:var(--wine)}
+.hfz .wr11-out .pa{font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hfz .wr11-out .col{min-width:0}
+.hfz .wr11-oi{width:40px;height:40px;border-radius:50%;background:var(--rose);color:var(--wine);display:grid;place-items:center;flex:none}
+.hfz .wr11-oi .i{width:20px;height:20px}
+.hfz .wr11-hint{align-items:flex-start;line-height:1.4;background:#fff;border:1.5px solid var(--line)}
+.hfz .wr11-hint .i{margin-top:1px;width:20px;height:20px}
+/* R11 · d7 E05 (B) e interesses no Editar perfil: dois grupos com título, cartões com ícone */
+.hfz .wr11-gh{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.hfz .wr11-gh b{font:800 15px Montserrat;color:var(--deep)}
+.hfz .wr11-gh .pa{font-size:12px}
+.hfz .wr11-it{position:relative;min-height:80px;padding:10px 8px 8px;border-radius:22px;border:1.5px solid var(--line);background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;cursor:pointer}
+.hfz .wr11-it b{font:700 12.5px/1.2 Montserrat;color:var(--wine)}
+.hfz .wr11-it.on{background:var(--rose);border-color:var(--rose)}
+.hfz .wr11-it.on b{font-weight:800}
+.hfz .wr11-ii{width:34px;height:34px;border-radius:50%;background:var(--soft);color:var(--wine);display:grid;place-items:center}
+.hfz .wr11-it.on .wr11-ii{background:#fff}
+.hfz .wr11-ii .i{width:20px;height:20px}
+.hfz .wr11-it .chk{position:absolute;right:8px;top:8px;width:22px;height:22px}
+.hfz .wr11-it .chk .i{width:14px;height:14px}
+.hfz .wr11-it .chk:not(.on){background:#fff}
+.hfz .wr11-it.wr11-ith{flex-direction:row;justify-content:flex-start;min-height:56px;padding:6px 38px 6px 8px;gap:10px;text-align:left}
+.hfz .wr11-it.wr11-ith .chk{top:50%;margin-top:-11px;right:12px}
+.hfz .wr11-it.wr11-ith b{font-size:14px}
+/* R11 · d4 Foto de memória com a largura toda (A) */
+.hfz .ds11-media{margin:0 -22px;display:flex;flex-direction:column}
+.hfz .ds11-media .ds7-photo{width:100%;margin:0}
+.hfz .ds11-band{display:flex;align-items:center;gap:12px;padding:12px 22px;background:var(--rose);color:#4D0F1A}
+.hfz .ds11-band b{font:800 14px Montserrat;color:#4D0F1A}
+.hfz .ds11-band span{font:500 12.5px/1.35 Montserrat;color:#992132}
+.hfz .ds11-bi{width:34px;height:34px;border-radius:50%;background:#fff;color:#992132;display:grid;place-items:center;flex:none}
+.hfz .ds11-bi .i{width:17px;height:17px}
+.hfz .ds11-gnote{display:flex;align-items:flex-start;gap:8px;margin:0;font:500 12.5px/1.4 Montserrat;color:#4D0F1A}
+.hfz .ds11-gnote .i{width:16px;height:16px;color:#992132;flex:none;margin-top:1px}
+.hfz .ds11-gnote b{font-weight:800}
+/* R11 · d5 Trocar a foto do perfil (A): selo de câmera no avatar e U12 Ajustar foto */
+.hfz .ui11-camb{position:absolute;z-index:4;width:30px;height:30px;border-radius:50%;background:#fff;color:var(--wine);display:grid;place-items:center;box-shadow:0 0 0 2px var(--red);cursor:pointer}
+.hfz .ui11-camb .i{width:16px;height:16px}
+.hfz .ui11-stage{position:absolute;left:0;right:0;overflow:hidden;background:var(--deep);z-index:1;touch-action:none;cursor:grab}
+.hfz .ui11-win{position:absolute;left:0;right:0;top:0;bottom:40px;display:grid;place-items:center}
+.hfz .ui11-hole,.hfz .ui11-ring{grid-area:1/1;height:min(292px,calc(100% - 72px));aspect-ratio:1;border-radius:50%;box-sizing:border-box}
+.hfz .ui11-hole{position:relative;margin-top:36px}
+.hfz .ui11-rot{position:absolute;inset:0}
+.hfz .ui11-img{position:absolute;max-width:none;height:auto;user-select:none;-webkit-user-drag:none;pointer-events:none}
+.hfz .ui11-ring{position:relative;margin-top:36px;border:3px solid #fff;box-shadow:0 0 0 1200px rgba(77,15,26,.66);pointer-events:none;
+ background:linear-gradient(90deg,transparent calc(33.33% - .5px),rgba(255,255,255,.45) calc(33.33% - .5px),rgba(255,255,255,.45) calc(33.33% + .5px),transparent calc(33.33% + .5px),transparent calc(66.66% - .5px),rgba(255,255,255,.45) calc(66.66% - .5px),rgba(255,255,255,.45) calc(66.66% + .5px),transparent calc(66.66% + .5px)),
+ linear-gradient(0deg,transparent calc(33.33% - .5px),rgba(255,255,255,.45) calc(33.33% - .5px),rgba(255,255,255,.45) calc(33.33% + .5px),transparent calc(33.33% + .5px),transparent calc(66.66% - .5px),rgba(255,255,255,.45) calc(66.66% - .5px),rgba(255,255,255,.45) calc(66.66% + .5px),transparent calc(66.66% + .5px))}
+.hfz .ui11-hint{position:absolute;left:50%;top:14px;transform:translateX(-50%);display:inline-flex;align-items:center;gap:8px;white-space:nowrap;height:34px;padding:0 14px;border-radius:999px;background:var(--deep);color:#fff;font:600 12.5px Montserrat;pointer-events:none}
+.hfz .ui11-zoom{display:flex;align-items:center;gap:12px}
+.hfz .ui11-zb{width:44px;height:44px;border-radius:50%;background:var(--rose);color:var(--wine);display:grid;place-items:center;flex:none;cursor:pointer}
+.hfz .ui11-zb .i{width:20px;height:20px}
+.hfz .ui11-rail{position:relative;flex:1;height:44px;cursor:pointer;touch-action:none}
+.hfz .ui11-rail::before{content:"";position:absolute;left:0;right:0;top:19px;height:6px;border-radius:3px;background:var(--line)}
+.hfz .ui11-rail i{position:absolute;left:0;top:19px;height:6px;border-radius:3px;background:var(--wine)}
+.hfz .ui11-rail b{position:absolute;top:50%;width:28px;height:28px;margin:-14px 0 0 -14px;border-radius:50%;background:#fff;border:3px solid var(--wine);box-sizing:border-box}
+.hfz .ui11-rail:focus-visible{outline:2px solid var(--wine);outline-offset:2px;border-radius:8px}
+/* iniciais no lugar da foto removida */
+.hfz .ap-ini{display:grid;place-items:center;background:var(--rose);color:var(--wine);font-weight:800;letter-spacing:.02em}
+/* R11 · d6 U08 Editar perfil */
+.hfz .ux11-av{position:relative;display:inline-block;flex:none;cursor:pointer;border-radius:50%}
+.hfz .ux11-cam{position:absolute;right:-2px;bottom:-2px;width:34px;height:34px;border-radius:50%;background:#fff;color:#992132;display:grid;place-items:center;box-shadow:0 0 0 3px #E30513}
+.hfz .ux11-cam .i{width:18px;height:18px}
+.hfz .ux11-ed{position:relative;display:flex;align-items:center;gap:8px;min-height:44px;padding-right:40px;cursor:pointer;border-radius:14px}
+.hfz .ux11-ed .ds7-nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hfz .ux11-ed .ds7-hd{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hfz .ux11-pen{position:absolute;right:4px;top:50%;margin-top:-15px;width:30px;height:30px;border-radius:50%;background:#fff;color:#992132;display:grid;place-items:center}
+.hfz .ux11-pen .i{width:15px;height:15px}
+.hfz .ux11-ed:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.hfz .ux11-it{gap:6px}
+.hfz .ux11-help{margin:0 4px;font:500 12px/1.4 Montserrat;color:#575756}
+.hfz .ux11-cnt{display:flex;justify-content:space-between;gap:10px}
+.hfz .ux11-cnt b{font:700 12px Montserrat;color:#992132}
+.hfz .ux11-ta{background:#fff;box-shadow:inset 0 0 0 1.5px var(--line);border-radius:18px;padding:10px 16px 12px;display:flex;flex-direction:column;gap:4px;min-height:92px}
+.hfz .ux11-ta:focus-within{box-shadow:inset 0 0 0 2px #992132}
+.hfz .ux11-ta small{font:600 11px Montserrat;color:#575756}
+.hfz .ux11-ta textarea{border:0;resize:none;background:transparent;font:600 14.5px/1.45 Montserrat;color:#4D0F1A;outline:none;padding:0;margin:0;min-height:62px;width:100%}
+.hfz .ds7-seg.ux11-seg{grid-template-columns:1fr 1fr}
+.hfz .ux11-ints{gap:10px}
+
+/* lista de escolha no visual do app (pedido direto do Mestre, 03/12): substitui a lista do sistema */
+.hfz .fld.ap-dd{position:relative;cursor:pointer;user-select:none;-webkit-user-select:none}
+.hfz .fld.ap-dd:focus-visible,.hfz .fld.ap-dd.on{outline:none;box-shadow:inset 0 0 0 2px var(--wine)}
+.hfz .fld .ap-dd-v{display:block;font:700 15px Montserrat;color:var(--deep);min-height:22px;line-height:22px}
+.hfz .fld .ap-dd-v.vazio{color:#8E7B7B;font-weight:600}
+.hfz .ap-dd .fic .i{transition:transform .18s}
+.hfz .ap-dd-ls{position:absolute;left:0;right:0;top:calc(100% + 8px);z-index:30;background:#fff;border-radius:20px;padding:6px;box-shadow:0 0 0 1.5px var(--line),0 18px 36px -14px rgba(77,15,26,.42);max-height:264px;overflow-y:auto;overscroll-behavior:contain;cursor:default}
+.hfz .ap-dd-ls.cima{top:auto;bottom:calc(100% + 8px)}
+.hfz .ap-dd-op{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:48px;padding:0 14px;border-radius:14px;font:600 15px Montserrat;color:var(--deep);cursor:pointer}
+.hfz .ap-dd-op+.ap-dd-op{margin-top:2px}
+.hfz .ap-dd-op.foco{background:var(--soft)}
+.hfz .ap-dd-op.on{background:var(--rose);color:var(--wine);font-weight:800}
+.hfz .ap-dd-op .i{width:18px;height:18px;color:var(--wine);flex:none}
+@media (prefers-reduced-motion:reduce){.hfz .ap-dd .fic .i{transition:none}}
+
+/* Loja · chip Favoritos sem nada guardado (pedido do Mestre, 03/12) */
+.hfz .ap-favv{flex:none;width:300px;height:100%;border-radius:30px;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:24px;text-align:center;scroll-snap-align:start}
+.hfz .ap-favv .oic{background:var(--rose);color:var(--wine)}
+.hfz .ap-favv b{font:800 17px Montserrat;color:var(--deep)}
+.hfz .ap-favv span:not(.oic){font:500 13.5px/1.4 Montserrat;color:var(--ink2)}
+/* ===== Rodada 12 · d1 · J13 Escolher os lugares (versão A + ajuste: de quem é a vez) ===== */
+/* aviso de reserva */
+.hfz .ux12-tmr{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 14px 0 10px;border-radius:999px;background:#fff;color:#992132;font:600 13px Montserrat;white-space:nowrap;flex:none}
+.hfz .ux12-tmr .i{width:20px;height:20px}
+.hfz .ux12-tmr b{font:800 14px Montserrat;color:#4D0F1A;font-variant-numeric:tabular-nums}
+/* cadeira: 44 × 44 de toque, desenho de 34 */
+.hfz .ux12-st{width:44px;height:44px;display:grid;place-items:center;flex:none;cursor:pointer;border-radius:12px}
+.hfz .ux12-st>i{width:34px;height:34px;box-sizing:border-box;border-radius:11px 11px 7px 7px;display:grid;place-items:center;font:800 15px Montserrat;font-style:normal;color:#992132;background:#fff;border:2px solid #992132}
+.hfz .ux12-st>i .i{width:20px;height:20px}
+.hfz .ux12-st.oc{cursor:default}
+.hfz .ux12-st.oc>i{border:0;background:linear-gradient(135deg,#EDEDED 44%,#575756 44%,#575756 56%,#EDEDED 56%)}
+.hfz .ux12-st.me>i{background:#E30513;border-color:#E30513;color:#fff}
+.hfz .ux12-st.wc>i{background:var(--rose);color:#992132}
+.hfz .ux12-st.cp>i{background:var(--rose);color:#992132;border-style:dashed}
+.hfz .ux12-st.act>i{box-shadow:0 0 0 3px #fff,0 0 0 6px #4D0F1A}
+.hfz .ux12-st:focus-visible{outline:3px solid #4D0F1A;outline-offset:-2px}
+.hfz .ux12-st.sm{width:20px;height:20px;cursor:default}
+.hfz .ux12-st.sm>i{width:20px;height:20px;border-radius:6px 6px 4px 4px;border-width:1.5px;font-size:10px}
+.hfz .ux12-st.sm>i .i{width:13px;height:13px}
+/* A · mapa de cadeiras */
+.hfz .ux12-map{display:flex;gap:4px}
+.hfz .ux12-rl{display:flex;flex-direction:column;width:18px;flex:none}
+.hfz .ux12-rl span{height:18px}
+.hfz .ux12-rl b{height:44px;display:grid;place-items:center;font:800 14px Montserrat;color:#4D0F1A}
+.hfz .ux12-pan{flex:1;min-width:0;position:relative;scrollbar-width:none;overscroll-behavior-x:contain;border-radius:14px}
+.hfz .ux12-pan::-webkit-scrollbar{display:none}
+.hfz .ux12-in{display:inline-flex;flex-direction:column;vertical-align:top}
+.hfz .ux12-r{display:flex}
+.hfz .ux12-nr{height:18px;align-items:center}
+.hfz .ux12-n{width:44px;flex:none;text-align:center;font:600 11px Montserrat;color:#575756}
+.hfz .ux12-ais{width:16px;flex:none}
+.hfz .ux12-campo{display:flex;align-items:center;gap:10px;font:700 12px Montserrat;color:#575756}
+.hfz .ux12-campo i{flex:1;height:8px;border-radius:4px;background:#2E8B57}
+.hfz .ux12-campo span{flex:none}
+.hfz .ux12-drag{display:inline-flex;align-items:center;gap:6px;font:600 12px Montserrat;color:#575756;white-space:nowrap;flex:none}
+.hfz .ux12-drag .i{width:18px;height:18px;color:#992132}
+.hfz .ux12-leg{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px 10px;font:600 11.5px Montserrat;color:#575756}
+.hfz .ux12-leg>span{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.hfz .ux12-p{padding:5px 10px 5px 6px;gap:10px;min-height:48px;cursor:pointer}
+.hfz .ux12-tag{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px 0 9px;border-radius:999px;background:var(--soft);color:#992132;flex:none}
+.hfz .ux12-tag .i{width:18px;height:18px}
+.hfz .ux12-tag b{font:800 14px Montserrat;color:#4D0F1A}
+.hfz .opt.on .ux12-tag{background:#fff}
+.hfz .ux12-hint{font-weight:600}
+/* sugestão do app no vermelho, ao lado do tempo */
+.hfz .ux12-jt{display:inline-flex;align-items:center;gap:5px;font:700 12.5px Montserrat;color:#fff;white-space:nowrap;min-width:0}
+.hfz .ux12-jt .i{width:18px;height:18px;flex:none}
+.hfz .ux12-jt span{overflow:hidden;text-overflow:ellipsis}
+/* o cartão da vez (ajuste do Mestre): de quem é a vez de escolher, sempre à vista em cima do mapa */
+.hfz .ux12-vez{display:flex;align-items:center;gap:12px;min-height:64px;box-sizing:border-box;padding:10px 12px 10px 10px;border-radius:22px;background:var(--rose);border:2px solid #E30513}
+.hfz .ux12-vav{flex:none;border-radius:50%;box-shadow:0 0 0 3px #fff,0 0 0 5px #E30513;display:grid}
+.hfz .ux12-vav .av{display:block}
+.hfz .ux12-vl{font:700 11.5px Montserrat;letter-spacing:.04em;text-transform:uppercase;color:#B61918}
+.hfz .ux12-vn{font:800 17px/1.2 Montserrat;color:#4D0F1A;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hfz .ux12-tag.on{background:#E30513;color:#fff;height:36px;padding:0 14px 0 10px}
+.hfz .ux12-tag.on b{color:#fff;font-size:15px}
+.hfz .ux12-tag.on .i{width:20px;height:20px}
+/* a linha de quem está na vez */
+.hfz .ux12-p.on .ux12-ps{color:#B61918;font-weight:700}
+.hfz .ux12-p.on .av{box-shadow:0 0 0 2px #fff,0 0 0 4px #E30513}
+@media (prefers-reduced-motion:no-preference){.hfz .ux12-vez{transition:background-color .2s}.hfz .ux12-st>i{transition:transform .2s,opacity .2s}}
+/* ===== v1.11 · padrão de topo (papel topo, 03/12) =====
+   Fileira: botões redondos brancos de 52 px, top 58, 20 px das bordas (voltar/fechar à esquerda; até 2 botões ou 1 pílula à direita).
+   Título: TT em left 20 / top 122 (tela-raiz sem fileira: top 64), 36 px fina + 36 px forte (v1.14; era 40). Chips: 20 px abaixo do título (top 224; na raiz, 166; v1.14: sobem junto com o título menor, t1Sobe no app.js).
+   Compacto: não existe mais (v1.14.2, pedido direto: uma apresentação só). As telas que usavam TT(...,'c') mostram o título padrão e o conteúdo desce 42 px (t1Sobe).
+   Sucesso (v1.14.2): topo vermelho; o ✓ (.okt / .okc nos topos de sucesso) é um círculo branco, sem anel, de 80 px, com o ✓ verde #2E8B57 de 48 px, no bloco do título, à direita, em todas as telas. */
+/* v1.14.2 (pedido direto): um título só — o antigo compacto (.tt.c) agora é igual ao padrão (2 linhas, 36 px); o t1Sobe desce o que vem embaixo */
+.hfz .tt-sub{position:absolute;left:20px;right:20px;margin:0;color:#fff;font:600 13px/1.35 Montserrat;z-index:2}
+.hfz .tt-sub b{font-weight:800}
+.hfz .okt{position:absolute;right:20px;top:122px;width:80px;height:80px;border-radius:50%;background:#fff;color:#2E8B57;display:grid;place-items:center;z-index:2}
+.hfz .okt .i{width:48px;height:48px}
+/* L04 no topo de sucesso: os 3 produtos flutuam entre o título e a folha (a folha passa por cima, a foto cede) */
+.hfz .ux-fl.ok{height:372px}
+.hfz .ux-fl.ok .ux-f1{right:14px;top:208px;width:150px}
+.hfz .ux-fl.ok .ux-f2{left:146px;top:236px;width:100px}
+.hfz .ux-fl.ok .ux-f3{left:72px;top:262px;width:70px}
+.hfz .okt.bad{background:#fff;color:var(--red)}.hfz .okt.bad b{font:800 44px Montserrat}
+/* ===== v1.14 · I1 · Início no dia de jogo (I02), revisão inteira =====
+   Bloco do meio (ingresso + Abrir QR + atalhos) numa coluna só: em tela baixa (até 693 de altura) fica junto e cabe acima do menu;
+   até 844 vai abrindo o respiro (--i2); acima disso o layout() desce o bloco inteiro, como nas outras telas sem folha.
+   Topo: a fileira dos botões vai de ponta a ponta (no tablet deitado eles vão pra borda direita das 2 colunas). */
+.hfz .i2-top{position:absolute;left:20px;right:20px;top:58px}
+.hfz .i2-body{--i2:clamp(0px,calc(var(--H) * 1px - 693px),151px);position:absolute;left:20px;right:20px;top:calc(186px + var(--i2) * .24);display:flex;flex-direction:column;gap:calc(12px + var(--i2) * .12)}
+.hfz .i2-body .mo-tkh{height:calc(92px + var(--i2) * .06)}
+.hfz .i2-body .g2{gap:12px}
+.hfz .tt>.tt-sub{position:static;margin-top:12px;padding-right:44px}
+.hfz .mo-hd{height:100%;padding:0 18px 0 22px;justify-content:center;gap:10px}
+.hfz .mo-cmp{font:600 12px Montserrat;color:#fff;opacity:.9}
+.hfz .mo-vs{gap:10px;min-width:0}
+.hfz .mo-vs .tkt{margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.hfz .mo-adv{width:34px;height:34px;border-radius:50%;background:#fff;display:grid;place-items:center;flex:none}
+.hfz .mo-short .col{min-width:0}
+.hfz .mo-short b,.hfz .mo-short span:not(.oic){white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* ===== v1.14 · J1, J2, J3 · Ingresso na carteira (J06) =====
+   J1: sem folha branca; pontinhos e botões direto no vermelho, no visual do app sobre o vermelho (brancos).
+   J2: os ingressos de trás ficam menores e centralizados, espiando embaixo (.tg1/.tg2 acima), longe das laterais.
+   J3: arrastar pro lado troca o da frente (sai pro lado) pelo de trás (sobe pra frente); .j6-in é o cartão que sobe. */
+.hfz .j6-acts{position:absolute;left:20px;right:20px;top:586px;display:flex;flex-direction:column;gap:10px;z-index:2}
+.hfz .j6-dots{gap:10px;align-self:center;cursor:pointer}
+.hfz .j6-dots .dot{position:relative}
+.hfz .j6-dots .dot::after{content:'';position:absolute;inset:-19px -9px}
+.hfz .j6-r{gap:10px}
+.hfz .scr:has(.j6-acts) .tstack .tkh{height:132px}
+.hfz .btn.j6-bw{flex:1;height:52px;background:#fff;color:var(--wine)}
+.hfz .btn.j6-bo{flex:1;height:52px;background:transparent;color:#fff;box-shadow:inset 0 0 0 2px #fff}
+.hfz .tstack{touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.hfz .tstack .ticket:not(.tghost){will-change:transform}
+.hfz .tstack .j6-in{pointer-events:none}
+.hfz .tstack.j6-mv .perf i{visibility:hidden}
+.hfz .tstack[data-n="1"] .tghost{display:none}
+.hfz .tstack[data-n="2"] .tg2{display:none}
+
+/* ===== v1.14 · telas · tela baixa (celular): J06 e I02 cabem inteiras acima do menu, sem rolar =====
+   Só no celular (body.mb sem .tab) e pela proporção da tela, que dá a altura útil H (largura 390):
+   aspecto ≥ 39/80 → H < 800 (ex. 360×640); aspecto ≥ 39/64 → H < 640 (ex. 360×520). 390×844, tablet e computador não mudam. */
+@media (min-aspect-ratio:39/80){
+ /* J06 · H < 800: ingresso só com Portão/Setor/Cadeira; Abrir QR e Wallet lado a lado; família e compartilhar sobem pra fileira do fechar */
+ body.mb:not(.tab) .hfz .scr:has(.j6-acts) .tstack .kv{padding:16px 20px}
+ body.mb:not(.tab) .hfz .scr:has(.j6-acts) .tstack .kv>div:nth-child(n+4){display:none}
+ body.mb:not(.tab) .hfz .j6-acts{top:504px;flex-flow:row wrap}
+ body.mb:not(.tab) .hfz .j6-dots{flex-basis:100%;justify-content:center}
+ body.mb:not(.tab) .hfz .j6-r{display:contents}
+ body.mb:not(.tab) .hfz .j6-acts .btn{flex:0 0 auto;padding:0 18px;gap:8px;font-size:14px;white-space:nowrap}
+ body.mb:not(.tab) .hfz .j6-acts .btn.j6-bo{flex:1 1 0;min-width:0;padding:0 10px}
+ body.mb:not(.tab) .hfz .j6-acts .btn .i{width:20px;height:20px}
+ body.mb:not(.tab) .hfz .j6-acts .rbtn{position:absolute;top:-446px;right:0}
+ body.mb:not(.tab) .hfz .j6-acts .rbtn[data-ic=users]{right:62px}
+}
+@media (min-aspect-ratio:39/64){
+ /* J06 · H < 640: topo do ingresso numa linha (escudos + jogo + 1 de 3), canhoto mais baixo, pilha mais rasa, botões de 48 */
+ body.mb:not(.tab) .hfz .scr:has(.j6-acts) .tstack .tkh{height:64px}
+ body.mb:not(.tab) .hfz .scr:has(.j6-acts) .tkh .rel.col{flex-direction:row-reverse;align-items:center;justify-content:space-between;padding:0 18px}
+ body.mb:not(.tab) .hfz .scr:has(.j6-acts) .tkh .tkk,body.mb:not(.tab) .hfz .scr:has(.j6-acts) .tkh .tkd{display:none}
+ body.mb:not(.tab) .hfz .scr:has(.j6-acts) .tstack .kv{padding:10px 20px}
+ body.mb:not(.tab) .hfz .scr:has(.j6-acts) .tstack .stub{padding:12px 20px}
+ body.mb:not(.tab) .hfz .scr:has(.j6-acts) .stub svg{width:40px;height:40px}
+ body.mb:not(.tab) .hfz .scr:has(.j6-acts) .stub b:not(.ln){display:none}
+ body.mb:not(.tab) .hfz .tstack .tg1{transform:translateY(5px) scale(.95)}
+ body.mb:not(.tab) .hfz .tstack .tg2{transform:translateY(10px) scale(.9)}
+ body.mb:not(.tab) .hfz .j6-acts{top:388px;gap:8px}
+ body.mb:not(.tab) .hfz .j6-acts .btn{height:48px}
+ body.mb:not(.tab) .hfz .j6-acts .rbtn{top:-330px}
+ /* I02 · H < 640: topo do ingresso numa linha, canhoto mais baixo; Abrir QR e os 2 atalhos viram 3 botões lado a lado */
+ body.mb:not(.tab) .hfz .i2-body{display:grid;grid-template-columns:repeat(3,1fr);gap:10px 8px}
+ body.mb:not(.tab) .hfz .i2-body>.mo-tk,body.mb:not(.tab) .hfz .i2-body>.card{grid-column:1/-1}
+ body.mb:not(.tab) .hfz .i2-body .mo-tkh{height:60px}
+ body.mb:not(.tab) .hfz .mo-hd{flex-direction:row-reverse;align-items:center;justify-content:space-between}
+ body.mb:not(.tab) .hfz .mo-cmp{display:none}
+ body.mb:not(.tab) .hfz .mo-hd .tkp{white-space:nowrap;flex:none}
+ body.mb:not(.tab) .hfz .mo-hd>.row.sp{flex:none}
+ body.mb:not(.tab) .hfz .mo-vs .tkt{font-size:16px}
+ body.mb:not(.tab) .hfz .mo-vs{gap:8px}
+ body.mb:not(.tab) .hfz .mo-tkv{padding:10px 22px 12px}
+ body.mb:not(.tab) .hfz .mo-stub{padding:10px 22px 12px}
+ body.mb:not(.tab) .hfz .mo-stub>svg{width:40px;height:40px}
+ body.mb:not(.tab) .hfz .i2-sh{display:contents}
+ body.mb:not(.tab) .hfz .i2-body>.btn,body.mb:not(.tab) .hfz .i2-body .mo-short{height:64px;flex-direction:column;justify-content:center;align-items:center;gap:4px;padding:0 6px;font-size:13px;text-align:center}
+ body.mb:not(.tab) .hfz .i2-body>.btn .i{width:22px;height:22px}
+ body.mb:not(.tab) .hfz .i2-body .mo-short .oic{width:28px;height:28px}
+ body.mb:not(.tab) .hfz .i2-body .mo-short .col{align-items:center}
+ body.mb:not(.tab) .hfz .i2-body .mo-short b{font-size:12.5px}
+ body.mb:not(.tab) .hfz .i2-body .mo-short span:not(.oic){display:none}
+}
+
+/* v1.14.1 · I03 sem a foto (pedido direto): o perfil vira a 1ª linha de "Tua conta" */
+.hfz .wr11-pf{display:flex;align-items:center;gap:12px;min-height:64px;padding:10px 16px 10px 12px;border-radius:22px;border:1.5px solid var(--line);background:#fff;cursor:pointer;margin-bottom:10px}
+.hfz .wr11-pf b{font:800 15px Montserrat;color:var(--wine)}
+.hfz .wr11-pf .pa{font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hfz .wr11-pf .col{min-width:0}

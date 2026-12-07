@@ -17,6 +17,35 @@ body.dk #ph{border-radius:calc(44px*var(--k));box-shadow:0 0 0 calc(10px*var(--k
 #mn{position:absolute;left:0;bottom:0;width:390px;height:120px;zoom:var(--k);pointer-events:none;z-index:5}
 #mn .menu{pointer-events:auto}
 #mn[hidden]{display:none}
+
+/* ===== Rodada 11 · d2 (B) · altura e tablet =====
+   Em pé: o vermelho e a folha vão de ponta a ponta e o conteúdo fica numa faixa no meio, com escala limitada;
+   deitado: 2 colunas (topo vermelho à esquerda, folha branca à direita).
+   Ajuste do Mestre: as formas arredondadas do fundo não esticam — as bolhas e a curva da folha crescem na proporção. */
+body.tab{background:var(--red2) radial-gradient(ellipse 46vmax 40vmax at 8% 14%,rgba(227,5,19,.55) 0 99%,transparent 100%) no-repeat,var(--red2) radial-gradient(ellipse 40vmax 34vmax at 96% 88%,rgba(153,33,50,.5) 0 99%,transparent 100%) no-repeat;background-color:var(--red2)}
+body.wd #ph{width:100vw;height:100vh;box-shadow:none}
+body.wd #vp{width:calc(var(--Wu)*1px)}
+body.wd #vp>.hfz{width:calc(var(--Wu)*1px);overflow:hidden}
+body.wd #vp>.hfz:not(.dev11-2c)>.scr>.blobs{left:calc(var(--ox)*-1px);width:calc(var(--Wu)*1px);height:calc(var(--Wu)*420px/390)}
+body.wd #vp>.hfz.dev11-2c>.scr>.blobs{left:calc(var(--ox)*-1px);width:calc(390px + var(--ox)*1px);height:calc((390px + var(--ox)*1px)*420/390)}
+body.wd #vp>.hfz>.scr{margin-left:calc(var(--ox)*1px);overflow:visible}
+body.wd #vp>.hfz:not(.dev11-2c)>.scr>.sheet{left:calc(var(--ox)*-1px);right:calc(var(--ox)*-1px);border-radius:44% 44% 0 0/calc(40px*var(--Wu)/390) calc(40px*var(--Wu)/390) 0 0}
+body.wd #vp>.hfz:not(.dev11-2c)>.scr>.sheet>.scrl{padding-left:calc(var(--ox)*1px);padding-right:calc(var(--ox)*1px)}
+body.wd #vp>.hfz:not(.dev11-2c)>.scr>.sheet>.ux-bar,body.wd #vp>.hfz:not(.dev11-2c)>.scr>.sheet>.ds-bar{padding-left:calc(var(--ox)*1px + 22px);padding-right:calc(var(--ox)*1px + 22px)}
+body.wd #vp>.hfz.dev11-2c>.scr>.sheet>.scrl{display:flex;flex-direction:column;padding:28px var(--dv-px,0px) 0}
+body.wd #vp>.hfz.dev11-2c>.scr>.sheet>.scrl>:first-child{margin-top:auto}
+body.wd #vp>.hfz.dev11-2c>.scr>.sheet>.scrl>.pad{margin-bottom:auto;min-height:28px}
+body.wd #mn{width:calc(var(--Wu)*1px)}
+body.wd #mn .menu{left:calc(var(--ox)*1px + 16px);right:auto;width:358px}
+body.wd #ov{width:calc(var(--Wu)*1px)}
+body.wd #ov .ap-sheet{left:50%;right:auto;width:min(100%,560px);transform:translateX(-50%)}
+/* ===== Rodada 12 · d2 · tablet, versão B (ver app.js dev12…) ===== */
+/* deitado, tela sem folha: a coluna da direita com os atalhos em 2 × 2, maiores */
+body.tab #vp>.hfz.dev12-dob .dev12-dir.g4{grid-template-columns:repeat(2,1fr);gap:12px}
+body.tab #vp>.hfz.dev12-dob .dev12-dir.g4 .short{height:100px;gap:8px;font-size:13.5px}
+/* na Rádio, com a foto maior no tablet, voltam o selo "Ao vivo" e a linha da narração */
+body.tab #vp .hfz .r9-tg{display:flex}
+body.tab #vp .hfz .r9-nar{display:block}
 /* celular de verdade: o relógio e a barrinha são do aparelho */
 body.mb #vp .sb,body.mb #vp .hind{visibility:hidden}
 #vp .ap-cap::placeholder{color:#B9A8A8}
@@ -66,6 +95,7 @@ body.mb #vp .sb,body.mb #vp .hind{visibility:hidden}
 /* aviso que desce do topo (Pix caiu, pedido saiu) */
 #push{position:absolute;left:calc(12px*var(--k));right:calc(12px*var(--k));top:calc(10px*var(--k));display:flex;gap:calc(12px*var(--k));align-items:center;padding:calc(12px*var(--k)) calc(14px*var(--k));border-radius:calc(20px*var(--k));background:rgba(255,247,244,.97);color:var(--deep);box-shadow:0 14px 34px -10px rgba(0,0,0,.45);transform:translateY(-140%);transition:transform .3s cubic-bezier(.2,.7,.2,1);z-index:61;cursor:pointer}
 #push.on{transform:none}
+#push:not(.on){visibility:hidden;transition:transform .3s cubic-bezier(.2,.7,.2,1),visibility 0s .3s}
 #push img{width:calc(36px*var(--k));height:calc(36px*var(--k));flex:none}
 #push b{display:block;font:800 calc(14px*var(--k)) Montserrat}
 #push span{display:block;font:600 calc(12.5px*var(--k))/1.35 Montserrat;color:var(--ink2)}
@@ -114,7 +144,7 @@ body.mb #push{top:calc(env(safe-area-inset-top,0px) + 8px)}
 #ov{position:absolute;left:0;top:0;width:390px;height:calc(var(--H)*1px);zoom:var(--k);z-index:50;background:transparent}
 #ov[hidden]{display:none}
 #ov .ap-dimx{position:absolute;inset:0;background:rgba(77,15,26,.62)}
-#ov .ap-sheet{position:absolute;left:0;right:0;bottom:0;max-height:88%;background:#FFF7F4;border-radius:32px 32px 0 0;padding:12px 20px 30px;display:flex;flex-direction:column;gap:12px;box-shadow:0 -12px 30px -10px rgba(77,15,26,.45);color:var(--deep);font-family:Montserrat}
+#ov .ap-sheet{position:absolute;left:0;right:0;bottom:0;max-height:88%;background:var(--soft);border-radius:32px 32px 0 0;padding:12px 20px 30px;display:flex;flex-direction:column;gap:12px;box-shadow:0 -12px 30px -10px rgba(77,15,26,.45);color:var(--deep);font-family:Montserrat}
 #ov .ap-grab{align-self:center;width:44px;height:5px;border-radius:3px;background:#E2C9C9;flex:none}
 #ov .ap-sh{display:flex;align-items:flex-start;gap:12px}
 #ov .ap-sh h3{margin:0;font:800 21px/1.15 Montserrat;letter-spacing:-.02em;color:var(--deep)}
@@ -176,11 +206,64 @@ body.mb #push{top:calc(env(safe-area-inset-top,0px) + 8px)}
 #fs button{border:0;cursor:pointer;font:inherit}
 #fs .fs-x,#fs .fs-pp{width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,.92);color:#992132;display:grid;place-items:center;flex:none}
 #fs .fs-pp{position:absolute;left:50%;top:50%;width:68px;height:68px;transform:translate(-50%,-50%)}
-#fs .i{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2}
+#fs .i{width:24px;height:24px;fill:currentColor;stroke:none}
 #fs .fs-bot{position:absolute;left:0;right:0;bottom:0;display:flex;flex-direction:column;gap:12px;align-items:flex-start;padding:30px max(18px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left));background:linear-gradient(transparent,rgba(77,15,26,.85))}
 #fs .fs-live{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border-radius:999px;background:#fff;color:#992132;font:700 13px Montserrat}
 #fs .fs-live i{width:8px;height:8px;border-radius:50%;background:#E30513}
 #fs .fs-bar{align-self:stretch;height:4px;border-radius:2px;background:rgba(255,255,255,.3);overflow:hidden}
 #fs .fs-bar i{display:block;height:100%;background:#E30513}
-#fs .i.f{fill:currentColor;stroke:none}
+
 .hfz .ap-tvt{position:absolute;left:14px;right:64px;bottom:18px;z-index:3;font:800 16px/1.2 Montserrat;color:#fff;text-shadow:0 1px 8px rgba(77,15,26,.8)}
+
+/* ===== Rodada 11 · d1 (C) · a folha sobe e cobre o topo; sobra uma faixa vermelha fina ===== */
+#vp.mo11-rola{overflow-y:auto;overscroll-behavior:contain}
+#vp>.hfz.mo11-rola .scr{height:auto;min-height:calc(var(--H)*1px);display:flow-root;overflow:clip}
+#vp>.hfz.mo11-rola .scr>.sheet{position:relative;top:auto;bottom:auto;height:auto;margin-top:var(--mo11t);min-height:calc(var(--H)*1px - 100px)}
+#vp>.hfz.mo11-rola .scr>.sheet>.scrl{position:relative;inset:auto;overflow:visible}
+/* barra de pagar (.ds-bar/.ux-bar) continua fixa embaixo da tela enquanto o resto rola */
+#vp>.hfz.mo11-rola .scr>.sheet>.mo11-fixo{position:sticky;left:auto;right:auto;bottom:0;z-index:4}
+/* o topo vermelho fica parado atrás da folha */
+#vp>.hfz.mo11-C .mo11-top{position:sticky;top:0;height:calc(var(--H)*1px);margin-bottom:calc(var(--H)*-1px)}
+#vp>.hfz.mo11-C .mo11-top>.tt{transform-origin:0 0}
+/* faixa vermelha fina (fica presa no alto quando a folha encosta) */
+#vp>.hfz.mo11-C .mo11-faixa{position:sticky;top:0;z-index:6;height:100px;margin-top:-100px;background:var(--red);color:#fff;opacity:0;pointer-events:none}
+#vp>.hfz.mo11-C .mo11-faixa.on{pointer-events:auto}
+/* embaixo da faixa, a mesma curva do alto da folha (o conteúdo passa por baixo dela) */
+#vp>.hfz.mo11-C .mo11-faixa::before,#vp>.hfz.mo11-C .mo11-faixa::after{content:'';position:absolute;left:0;right:0;top:100%;height:40px;background:var(--red)}
+#vp>.hfz.mo11-C .mo11-faixa::after{background:#fff;border-radius:44% 44% 0 0/40px 40px 0 0}
+#vp>.hfz.mo11-C .mo11-fr{position:absolute;left:20px;right:20px;top:48px;height:48px;display:flex;align-items:center;gap:12px}
+#vp>.hfz.mo11-C .mo11-fr .rbtn{width:48px;height:48px}
+#vp>.hfz.mo11-C .mo11-fr .rbtn .i{width:22px;height:22px}
+#vp>.hfz.mo11-C .mo11-fr b{flex:1;font:800 17px/1.2 Montserrat;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#vp>.hfz.mo11-C .mo11-dir{display:flex;gap:10px;flex:none}
+#vp>.hfz.mo11-C .scr>.sheet.mo11-bfc{display:flow-root}
+
+/* ===== Rodadas 10 e 11 · janelas novas (campo, aviso do @, remover) ===== */
+#ov .ap-dis{opacity:.45;pointer-events:none}
+#ov .ap-sfld input.ap-in{display:block;width:100%;border:0;background:transparent;padding:0;margin:0;font:700 16px Montserrat;color:var(--deep);outline:none;min-height:24px}
+#ov .ap-sfld:focus-within{box-shadow:inset 0 0 0 2px var(--wine)}
+#ov .ap-sfld.ap-bad{box-shadow:inset 0 0 0 2px var(--red)}
+#ov .ap-help{margin:8px 4px 0;font:500 12.5px/1.4 Montserrat;color:var(--ink2)}
+#ov .ap-err p{display:flex;gap:8px;align-items:flex-start;margin:10px 4px 8px;font:700 12.5px/1.4 Montserrat;color:var(--red2)}
+#ov .ap-err p .i{width:18px;height:18px;flex:none}
+#ov .ap-sugs{display:flex;flex-wrap:wrap;gap:8px}
+#ov .ap-sugs .chip{height:44px;padding:0 14px;font:700 13px Montserrat;color:var(--wine);justify-content:center;cursor:pointer}
+#ov .ap-row.ap-dng b,#ov .ap-row.ap-dng .ic{color:var(--red2)}
+
+/* ===== v1.14 · B1 · barra do botão principal na base da folha (ver ctaDoca no app.js) ===== */
+.hfz .ap-cta{position:absolute;left:0;right:0;bottom:0;z-index:4;display:flex;flex-direction:column;padding:12px var(--ap-r,22px) 30px var(--ap-l,22px);background:#fff;border-top:1px solid transparent}
+.hfz .ap-cta.ap-corta{border-top-color:var(--line)}
+body.wd #vp>.hfz:not(.dev11-2c)>.scr>.sheet>.ap-cta{padding-left:calc(var(--ox)*1px + var(--ap-l,22px));padding-right:calc(var(--ox)*1px + var(--ap-r,22px))}
+body.wd #vp>.hfz.dev11-2c>.scr>.sheet>.ap-cta{padding-left:calc(var(--dv-px,0px) + var(--ap-l,22px));padding-right:calc(var(--dv-px,0px) + var(--ap-r,22px))}
+
+/* ===== Rodada 16 · d1 B · o conteúdo some aos poucos ao rolar, sem corte seco (Motion)
+   --r16g vai de 0 a 1 nos primeiros 24 px de conteúdo escondido (app.js r16Paint/r16Faixa): parada no alto, a tela fica como antes. */
+/* faixa fina (mo11): a curva branca de 40 px que cobria o começo da folha saiu; o conteúdo vai até a curva vermelha
+   (cantos vermelhos recortados na mesma curva da folha) e a curva ganha um brilho branco por baixo: o conteúdo some aos poucos,
+   seguindo a curva. Parada no fim, a folha aparece inteira, sem nada cortado. */
+:root:root #vp>.hfz.mo11-C .mo11-faixa{filter:drop-shadow(0 16px 14px rgba(255,255,255,var(--r16g,0))) drop-shadow(0 6px 5px rgba(255,255,255,var(--r16g,0)))}
+:root:root #vp>.hfz.mo11-C .mo11-faixa::before,:root:root #vp>.hfz.mo11-C .mo11-faixa::after{width:44%;border-radius:0;pointer-events:none;opacity:var(--r16k,0);background:radial-gradient(100% 100% at 100% 100%,rgba(227,5,19,0) calc(100% - .6px),var(--red) 100%)}
+:root:root #vp>.hfz.mo11-C .mo11-faixa::after{left:auto;right:0;background:radial-gradient(100% 100% at 0 100%,rgba(227,5,19,0) calc(100% - .6px),var(--red) 100%)}
+/* folha que rola por dentro, lista de janela, tela sem folha: esmaecido de 28 px no alto da área que rola (a curva da folha
+   entra na conta); na lista de janela, também no pé (--r16b), quando ainda tem conteúdo embaixo. A máscara só usa a transparência. */
+.r16-sc{-webkit-mask-image:linear-gradient(to bottom,rgba(255,255,255,calc(1 - var(--r16g,0))) 0,#fff calc(var(--r16cv,0px)*.8 + 28px),#fff calc(100% - 28px),rgba(255,255,255,calc(1 - var(--r16b,0))) 100%);mask-image:linear-gradient(to bottom,rgba(255,255,255,calc(1 - var(--r16g,0))) 0,#fff calc(var(--r16cv,0px)*.8 + 28px),#fff calc(100% - 28px),rgba(255,255,255,calc(1 - var(--r16b,0))) 100%)}

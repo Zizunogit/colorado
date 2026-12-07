@@ -1,2 +1,6 @@
-:root{color-scheme:light;--red:#E30513;--red2:#B61918;--wine:#992132;--deep:#4D0F1A;--ink2:#575756;--rose:#FCE3E3;--line:#EEDCDC;--soft:#FFF7F4;--gray:#EDEDED;--ok:#2E8B57;--light:#FF4A52;--ln:#E2DAD8;--card:#F4EFEE;
+:root{color-scheme:light;--red:#E30513;--red2:#B61918;--wine:#992132;--deep:#4D0F1A;--ink2:#575756;--rose:#F2F2F2;--line:#EDEDED;--soft:#F8F8F8;--gray:#EDEDED;--ok:#2E8B57;--light:#FF4A52;--ln:#E2DAD8;--card:#F4EFEE;
+ --s2bg:transparent;--s2c:var(--wine);--s2sh:inset 0 0 0 1.5px var(--wine);--ckbg:#2E8B57;--ckc:#fff;--est:#FCE3E3;
  --sl:max(0px,env(safe-area-inset-left));--sr:max(0px,env(safe-area-inset-right))}
+
+/* Rodada 15 (v1.15): rosa virou cinza claro (--rose #F2F2F2, --soft #F8F8F8, --line #EDEDED). Botão secundário = --s2* (sem preenchimento, contorno bordô).
+   ✓ = --ckbg/--ckc (verde com branco). --est = fundo de estúdio das fotos de produto, que segue rosa [a confirmar]. */

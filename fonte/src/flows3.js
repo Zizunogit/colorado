@@ -11,12 +11,13 @@ const row=(ic,t,s,r='',x='')=>`<button class="ap-row" ${x}>${ic?`<span class="ic
 const kv=a=>`<div class="ap-kv">${a.map(([k,v])=>`<span>${esc(k)}</span><b>${esc(v)}</b>`).join('')}</div>`;
 const pop=x=>{if(!x||A.calm())return;x.classList.remove('ap-pop');void x.offsetWidth;x.classList.add('ap-pop')};
 const PLANOS={Branco:39.9,Vermelho:79.9,'Campeão do Mundo':149.9};
-const titulo=p=>({Branco:'Sócia Branca',Vermelho:'Sócia Vermelha','Campeão do Mundo':'Sócia Campeã'}[p]||'Sócia');
+const titulo=p=>A.gen({Branco:'Sócio Branco',Vermelho:'Sócio Vermelho','Campeão do Mundo':'Sócio Campeão'}[p]||'Sócio',{Branco:'Sócia Branca',Vermelho:'Sócia Vermelha','Campeão do Mundo':'Sócia Campeã'}[p]||'Sócia',p?'Plano '+p:'Sócio');
 
 /* ---------- sócio ---------- */
 ctl('S01',el=>{
- const s=st();if(!s.socio.ativo){setText(el,'Sócia','Ex-sócia');}
- setText(el,'Vermelha',s.socio.plano==='Vermelho'?'Vermelha':s.socio.plano==='Branco'?'Branca':'Campeã');
+ const s=st();if(el.querySelector('.nv-vz,.nv-socio'))return;
+ if(!s.socio.ativo){setText(el,'Sócio',A.gen('Ex-sócio','Ex-sócia'));}else if(A.gen(0,1,0))setText(el,'Sócio','Sócia');
+ setText(el,'Vermelho',A.gen({Vermelho:'Vermelho',Branco:'Branco'}[s.socio.plano]||'Campeão',{Vermelho:'Vermelha',Branco:'Branca'}[s.socio.plano]||'Campeã'));
  const dest={'Prioridade':'J02','Desconto loja':'L01','Tour':'A02','Check-in':'D01','Inter TV':'N01','Eleições':'S08'};
  $$('.tile',el).forEach(t=>{const k=Object.keys(dest).find(k=>t.textContent.trim().startsWith(k));if(k&&!t.dataset.go){t.dataset.go=dest[k];t.tabIndex=0;t.setAttribute('role','link')}});
 });
@@ -30,10 +31,10 @@ ctl('S02',el=>{
 });
 ctl('S03',el=>{
  const s=st(),n=s.socioNovo||{plano:s.socio.plano,valor:PLANOS[s.socio.plano]||79.9};
- setText(el,'Plano Vermelho','Plano '+n.plano);setText(el,'R$ 79,90/mês · titular Mariana',brl(n.valor)+(n.anual?'/mês no plano anual':'/mês')+' · titular '+s.user.nome.split(' ')[0]);
+ setText(el,'Plano Vermelho','Plano '+n.plano);const tt=$$('.pa',el).find(x=>/titular/.test(x.textContent));if(tt)tt.textContent=brl(n.valor)+(n.anual?'/mês no plano anual':'/mês')+' · titular '+(s.novo?s.user.nome.split(' ')[0]:'Edu');
  const pr=el.querySelector('.sheet .price');if(pr)pr.textContent=brl(n.valor);
  T(el,'Trocar',()=>nav('back'));
- T(el,'Confirmar adesão',b=>busy(b,A.wait(1100)).then(()=>{s.socio={plano:n.plano,valor:n.valor,ativo:true};save();ganhar(100,'Bem-vinda de volta, sócia!');push('Adesão confirmada',`Plano ${n.plano}. A carteirinha já tá no app.`);nav('S04',{replace:true})}));
+ T(el,'Confirmar adesão',b=>busy(b,A.wait(1100)).then(()=>{s.socio={plano:n.plano,valor:n.valor,ativo:true};save();ganhar(100,s.novo?'Agora tu é '+titulo(n.plano):A.gen('Bem-vindo de volta, sócio!','Bem-vinda de volta, sócia!','Boas-vindas de volta!'));push('Adesão confirmada',`Plano ${n.plano}. A carteirinha já tá no app.`);nav('S04',{replace:true})}));
 });
 ctl('S04',el=>{
  const s=st();const w=btnByText(el,'Adicionar à Wallet');if(w){if(s.wallet.carteirinha)w.querySelector('span:last-of-type').textContent='Na tua Wallet';tap(w,b=>{if(s.wallet.carteirinha){toast('Já tá na tua Wallet.');return}busy(b,A.wait(800)).then(()=>{s.wallet.carteirinha=true;save();b.querySelector('span:last-of-type').textContent='Na tua Wallet';pop(b);toast('Carteirinha salva na Wallet (simulado).')})})}
@@ -42,7 +43,7 @@ ctl('S04',el=>{
  const qrbox=el.querySelector('.ui-cc svg');const clk=$$('b.ln',el).find(b=>/^0:\d\d$/.test(b.textContent.trim()));let sec=24;
  const t=setInterval(()=>{if(!document.contains(el)){clearInterval(t);return}sec--;if(sec<0){sec=29;const q=el.querySelector('.ui-cc svg');if(q){const w=+q.getAttribute('width');q.outerHTML=A.qr(w)}}if(clk)clk.textContent='0:'+String(sec).padStart(2,'0');const bar=el.querySelector('.ui-cc .pgb i,.ui-cc .pbar i');if(bar)bar.style.width=(sec/30*100)+'%'},1000);
 });
-ctl('S05',el=>{const c=cont(el,'.lr','Setembro');if(c)tap(c,()=>A.sheet({t:'Comprovante',s:'Setembro · pago',body:`<div class="ap-center"><span class="okc" style="width:56px;height:56px">${I('check')}</span><b class="ap-big">R$ 79,90</b><span class="pa">Débito em 05/10 · S.C. Internacional</span></div>`,acts:[{t:'Compartilhar comprovante',ic:'share',fn:()=>share('Comprovante Inter+ · setembro')}]}))});
+ctl('S05',el=>{const c=cont(el,'.lr','Setembro');if(c)tap(c,()=>{const s=st();s.comp={t:'Mensalidade · setembro',v:'R$ 79,90',kv:[['Data','05/10/2026'],['Pago com','Débito em conta'],['Conta','•••• 0815'],['Titular',s.user.nome||'Eduardo Costa'],['Plano',titulo(s.socio&&s.socio.plano||'Vermelho')]],aut:'A8F3-22C1-90BE'};save();nav('C04')})});
 ctl('S06',el=>{
  const s=st(),btn=$$('.btn',el).pop(),dif=el.querySelector('.rcard .price'),dep=cont(el,'.rcard .pa','Depois');
  const up=()=>{const o=el.querySelector('.ui-pl.on');const p=o?o.querySelector('.ui-pln').textContent.trim():s.socio.plano;const v=PLANOS[p];const d=Math.max(0,(v-s.socio.valor)*.28);
@@ -66,13 +67,16 @@ ctl('S08',el=>{
 });
 
 /* ---------- família ---------- */
-const famHTML=(f)=>`<div class="wr-p ap-in-row" style="display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)"><span class="av" style="width:44px;height:44px;background:#FCE3E3;display:grid;place-items:center;font:800 15px Montserrat;color:#992132">${esc(f.nome.split(' ').map(x=>x[0]).slice(0,2).join(''))}</span><div class="col grow"><b class="ln" style="font-size:14px">${esc(f.nome.split(' ')[0])} · ${esc(f.idade)}</b><span class="pa">${esc(f.rel)}</span></div><span class="chv">${I('chev','s')}</span></div>`;
+const famHTML=(f)=>`<div class="wr-p ap-in-row" style="display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)"><span class="av" style="width:44px;height:44px;background:var(--rose);display:grid;place-items:center;font:800 15px Montserrat;color:#992132">${esc(f.nome.split(' ').map(x=>x[0]).slice(0,2).join(''))}</span><div class="col grow"><b class="ln" style="font-size:14px">${esc(f.nome.split(' ')[0])} · ${esc(f.idade)}</b><span class="pa">${esc(f.rel)}</span></div><span class="chv">${I('chev','s')}</span></div>`;
 ctl('F01',el=>{
  const s=st(),col=el.querySelector('.sheet .col'),btn=btnByText(el,'Adicionar pessoa');
- if(s.familia.length&&btn){(btn.closest('.btn')||btn).insertAdjacentHTML('beforebegin',s.familia.map(famHTML).join(''));setText(el,'4 pessoas',(4+s.familia.length)+' pessoas')}
+ if(s.familia.length&&btn){(btn.closest('.btn')||btn).insertAdjacentHTML('beforebegin',s.familia.map(famHTML).join(''));const b0=s.novo?1:5,tot=b0+s.familia.length;const tg=$$('.tag',el).find(t=>/\d+ pess/.test(t.textContent));if(tg)tg.lastChild.textContent=tot+(tot>1?' pessoas':' pessoa')}
  const rows=$$('.wr-p',el);
  rows.forEach(r=>{if(r.dataset.go)return;const t=r.textContent;
-  if(/Mariana/.test(t))r.dataset.go='U01';else if(/Pedro/.test(t))r.dataset.go='F04';else if(/Bento|recém/i.test(t))r.dataset.go='F03';
+  const fam=s.familia.find(f=>t.includes(f.nome.split(' ')[0]+' · '));
+  if(/titular/.test(t))r.dataset.go='U01';else if(fam&&/recém/i.test(fam.idade)){s.familiaNovo=fam.nome;r.addEventListener('click',()=>{s.familiaNovo=fam.nome;save()},true);r.dataset.go='F03'}
+  else if(fam)tap(r,()=>sheet({t:fam.nome.split(' ')[0]+' · '+fam.idade,s:fam.rel,body:kv([['Nome',fam.nome],['Nascimento',fam.dn||'—'],['Ingresso',/^\d/.test(fam.idade)&&parseInt(fam.idade)>=12?'Inteira':'Meia, sempre junto contigo']])}));
+  else if(/Pedro/.test(t))r.dataset.go='F04';else if(/Mariana/.test(t))tap(r,()=>sheet({t:'Mariana · esposa',s:'Sócia Vermelha · inteira',body:kv([['Plano','Sócia Vermelha desde 2012'],['Ingresso','Inteira'],['Celular','Tem o Inter+ dela']]),acts:[{t:'Ver o perfil dela',ic:'user',fn:()=>nav('U04')}]}));
   else tap(r,()=>{const ana=/Ana/.test(t);sheet({t:ana?'Ana · 5 anos':'Carlos · 64 anos',s:ana?'Usa a tua conta':'Sócio Branco · meia-entrada',body:kv(ana?[['Ingresso','Meia, sempre junto contigo'],['Bar e loja','Não pede sozinha'],['Documento','Certidão de nascimento']]:[['Plano','Sócio Branco desde 1998'],['Ingresso','Meia-entrada 60+'],['Celular','Tem o Inter+ dele']]),acts:[{t:ana?'Criar acesso quando ela tiver CPF':'Ver o perfil dele',ic:ana?'lock':'user',fn:()=>ana?toast('Quando a Ana tiver CPF, o acesso dela fica aqui.'):nav('U04')}]})});
   if(r.dataset.go){r.tabIndex=0;r.setAttribute('role','link')}});
 });
@@ -88,7 +92,7 @@ ctl('F02',el=>{
 ctl('F03',el=>{
  const s=st(),nome=s.familiaNovo||'Bento Costa',p=nome.split(' ')[0],f=s.familia.find(x=>x.nome===nome);
  if(nome!=='Bento Costa'){setText(el,'Bem-vindo, Bento!','Bem-vindo, '+p+'!');setText(el,'Bento Costa',nome);if(f){setText(el,'12/11/2026',f.dn);setText(el,'Nasceu em 12 de novembro de 2026. E já nasceu colorado.','Desde '+f.dn+', colorado de carteirinha.')}}
- setText(el,'Mariana Costa',s.user.nome);
+ setText(el,'Eduardo Costa',s.user.nome);
  T(el,'Compartilhar certificado',()=>share('Chegou mais um colorado na família: '+nome+'!'));
  const x=el.querySelector('[data-ic=x]');if(x){delete x.dataset.go;tap(x,()=>nav('F01',{replace:true}))}
 });
@@ -122,22 +126,22 @@ ctl('F06',el=>{
 /* ---------- perfil e privacidade ---------- */
 ctl('U01',el=>{
  const s=st();
- const sh=btnByText(el,'Compartilhar');if(sh)tap(sh,()=>share('Me segue no Inter+: @mariana.colorada'));
+ const sh=btnByText(el,'Compartilhar');if(sh)tap(sh,()=>share('Me segue no Inter+: '+((s.perfil||{}).arroba||'@edu.colorado')));
  $$('.ds7-hl',el).forEach(h=>{const t=h.textContent.trim();if(t==='Novo'){tap(h,()=>nav('U03'));return}const im=h.querySelector('img');
-  tap(h,()=>{if(im)A.foto(im.getAttribute('src'),'Destaque: '+t);else sheet({t:'Selos',s:'Conquistas da temporada',body:[['award','Fiel','10 jogos seguidos no Beira-Rio'],['star','Palpiteira','Acertou 5 placares'],['users','Família toda','Check-in com 4 pessoas']].map(([i2,a,b])=>row(i2,a,b)).join('')});
+  tap(h,()=>{if(im)A.foto(im.getAttribute('src'),'Destaque: '+t);else sheet({t:'Selos',s:'Conquistas da temporada',body:[['award','Fiel','10 jogos seguidos no Beira-Rio'],['star',A.gen('Palpiteiro','Palpiteira'),'Acertou 5 placares'],['users','Família toda','Check-in com 4 pessoas']].map(([i2,a,b])=>row(i2,a,b)).join('')});
    const r=h.querySelector('.ds7-ring');if(r)r.classList.remove('new')})});
  const tabs=$$('.ds7-tabs>span',el),grid=el.querySelector('.ds7-grid');
  tabs.forEach((t,k)=>t.addEventListener('ap:sel',()=>{if(!grid)return;let e=el.querySelector('.ap-empty');if(!e){grid.insertAdjacentHTML('afterend','<div class="ap-empty pa tc" style="padding:28px 10px"></div>');e=el.querySelector('.ap-empty')}
-  grid.style.display=k?'none':'';e.style.display=k?'':'none';e.innerHTML=k===1?'<b class="ln" style="display:block;margin-bottom:4px">2 itens raros</b>Bola autografada e camisa do centenário.':'<b class="ln" style="display:block;margin-bottom:4px">3 selos</b>Fiel, Palpiteira e Família toda.'}));
+  grid.style.display=k?'none':'';e.style.display=k?'':'none';e.innerHTML=k===1?'<b class="ln" style="display:block;margin-bottom:4px">2 itens raros</b>Bola autografada e camisa do centenário.':'<b class="ln" style="display:block;margin-bottom:4px">3 selos</b>Fiel, '+A.gen('Palpiteiro','Palpiteira')+' e Família toda.'}));
  const fol=el.querySelector('.ds7-sq44');if(fol)fol.dataset.go='U04';
  const nums=$$('.ds7-nums>div',el);if(nums[1])tap(nums[1],()=>nav('U04'));if(nums[2])tap(nums[2],()=>nav('J07'));
 });
 ctl('U02',el=>{
  const s=st();
  const R=t=>{const r=cont(el,'.lr',t);return r};
- tap(R('Meus dados'),()=>sheet({t:'Meus dados',body:kv([['Nome',s.user.nome],['E-mail',s.user.email],['CPF',s.form['E03|CPF']||'123.456.789-09'],['Cidade',s.user.cidade||'Santa Rosa, RS']]),acts:[{t:'Editar',ic:'user',fn:()=>nav('E03')}]}));
+ tap(R('Meus dados'),()=>nav('U09'));
  tap(R('Veículos'),()=>sheet({t:'Veículos',body:row('car',s.form['D04|Placa do teu perfil']||'IHU-2B19','Usado no estacionamento','Principal'),acts:[{t:'Trocar placa',ic:'car',fn:()=>nav('D04')}]}));
- tap(R('Senha e biometria'),()=>{const on=s.tog.bio!==false;sheet({t:'Senha e biometria',body:row('lock','Entrar com a digital ou o rosto',on?'Ligado':'Desligado','','data-b')+row('lock','Trocar a senha','Por e-mail ou SMS','','data-s'),open:(r,c)=>{r.querySelector('[data-b]').onclick=()=>{s.tog.bio=!on;save();c();toast(s.tog.bio?'Biometria ligada.':'Biometria desligada.');setTimeout(refresh,300)};r.querySelector('[data-s]').onclick=()=>nav('E06')}})});
+ tap(R('Senha e biometria'),()=>nav('U10'));
  const cons=[['news','Notícias e avisos de jogo','E04|Notícias e avisos de jogo',true],['tag','Ofertas da loja e de parceiros','E04|Ofertas da loja e de parceiros',false],['pin','Minha localização no estádio','E04|Minha localização no estádio',false]];
  const nOn=cons.filter(c=>s.tog[c[2]]??c[3]).length;setText(el,'1 de 3 ligados',nOn+' de 3 ligados');
  tap(R('Consentimentos'),()=>sheet({t:'Consentimentos',s:'Tu muda quando quiser',body:cons.map(([ic,t,k,d],j)=>row(ic,t,(s.tog[k]??d)?'Ligado':'Desligado','',`data-k="${j}"`)).join(''),open:(r)=>$$('[data-k]',r).forEach(b=>b.onclick=()=>{const c=cons[+b.dataset.k];s.tog[c[2]]=!(s.tog[c[2]]??c[3]);save();b.querySelector('small').textContent=s.tog[c[2]]?'Ligado':'Desligado';b.classList.toggle('on',s.tog[c[2]]);setText(el,/\d de 3 ligados/.test(el.textContent)?el.textContent.match(/\d de 3 ligados/)[0]:'',cons.filter(x=>s.tog[x[2]]??x[3]).length+' de 3 ligados')})}));
@@ -159,7 +163,7 @@ ctl('U04',el=>{
   if(b){const draw=()=>{const on=s.segue[nm]??/Seguindo/.test(b.textContent);b.querySelector?(b.lastChild.textContent=on?'Seguindo':'Seguir'):0;b.classList.toggle('s2',on);b.setAttribute('aria-pressed',on)};if(s.segue[nm]!==undefined)draw();
    tap(b,()=>{s.segue[nm]=!(s.segue[nm]??/Seguindo/.test(b.textContent));save();draw();pop(b);toast(s.segue[nm]?'Tu tá seguindo '+nm.split(' ')[0]+'.':'Deixou de seguir '+nm.split(' ')[0]+'.')})}
   const face=c.querySelector('.ds7-ring');if(face)tap(face,()=>sheet({t:nm,s:(c.querySelector('.pa')||{}).textContent||'',body:kv([['Memórias públicas',String(4+nm.length%7)],['Jogos',String(20+nm.length*3)],['Cidade','Santa Rosa, RS']])}))});
- T(el,'Ver todas',()=>sheet({t:'Sugestões pra ti',body:[['Carlos Costa','Teu pai'],['Rafael Souza','Tu indicou ele'],['Júlia Martins','Do teu consulado'],['Consulado SR','214 sócios'],['Lia Prado','Vai nos mesmos jogos']].map(([a,b])=>row('user',a,b,s.segue[a]?'Seguindo':'Seguir',`data-n="${a}"`)).join(''),open:r=>$$('[data-n]',r).forEach(b=>b.onclick=()=>{const n=b.dataset.n;s.segue[n]=!s.segue[n];save();b.querySelector('.r').textContent=s.segue[n]?'Seguindo':'Seguir';b.classList.toggle('on',!!s.segue[n])})}));
+ T(el,'Ver todas',()=>sheet({t:'Sugestões pra ti',body:(s.novo?[['Júlia Martins','Torcedora do Inter'],['Rafael Souza','Torcedor do Inter'],['Consulado SR','214 sócios'],['Lia Prado','Torcedora do Inter']]:[['Carlos Costa','Teu pai'],['Rafael Souza','Tu indicou ele'],['Júlia Martins','Do teu consulado'],['Consulado SR','214 sócios'],['Lia Prado','Vai nos mesmos jogos']]).map(([a,b])=>row('user',a,b,s.segue[a]?'Seguindo':'Seguir',`data-n="${a}"`)).join(''),open:r=>$$('[data-n]',r).forEach(b=>b.onclick=()=>{const n=b.dataset.n;s.segue[n]=!s.segue[n];save();b.querySelector('.r').textContent=s.segue[n]?'Seguindo':'Seguir';b.classList.toggle('on',!!s.segue[n])})}));
  $$('.ds7-exp>span',el).forEach(p=>{const im=p.querySelector('img');if(im)tap(p,()=>A.foto(im.getAttribute('src'),im.alt))});
  const tg=cont(el,'.tag','Santa Rosa');if(tg)tap(tg,()=>toast('Mostrando torcedores de Santa Rosa, a tua cidade.'));
 });
@@ -188,7 +192,7 @@ ctl('P02',el=>{
  const qz=el.querySelector('.ux5-quiz');if(qz)tap(qz,()=>s.missoes.quiz?toast('Tu já fez o quiz desta semana.'):quiz());
  if(A.st.palpite&&A.st.palpite.ok){const p=cont(el,'.ux5-ms,div','Palpiteiro');const pp=p&&(p.closest('.ux5-ms')||p);if(pp)pp.style.opacity='.65'}
  $$('.ux5-ms',el).forEach(m=>{const t=m.textContent;tap(m,()=>/Beira-Rio/.test(t)?nav('D01'):/Palpiteiro/.test(t)?nav('P08'):nav('F01'))});
- $$('.chip',el).forEach(c=>c.addEventListener('ap:sel',()=>{const t=c.textContent.trim();if(t==='Ranking')sheet({t:'Ranking da semana',s:'Santa Rosa',body:[['1º','Carlos Costa','620 pts'],['2º',A.st.user.nome,num(A.st.pts%700+300)+' pts'],['3º','Rafael Souza','410 pts'],['4º','Júlia Martins','380 pts']].map(([a,b,c2])=>row('',a+'  '+b,'',c2)).join('')});if(t==='Selos')sheet({t:'Teus selos',body:[['award','Fiel','10 jogos seguidos'],['star','Palpiteira','5 placares certos'],['users','Família toda','Check-in com 4 pessoas']].map(([i2,a,b])=>row(i2,a,b)).join('')})}));
+ $$('.chip',el).forEach(c=>c.addEventListener('ap:sel',()=>{const t=c.textContent.trim();if(t==='Ranking')sheet({t:'Ranking da semana',s:'Santa Rosa',body:[['1º','Carlos Costa','620 pts'],['2º',A.st.user.nome,num(A.st.pts%700+300)+' pts'],['3º','Rafael Souza','410 pts'],['4º','Júlia Martins','380 pts']].map(([a,b,c2])=>row('',a+'  '+b,'',c2)).join('')});if(t==='Selos')sheet({t:'Teus selos',body:[['award','Fiel','10 jogos seguidos'],['star',A.gen('Palpiteiro','Palpiteira'),'5 placares certos'],['users','Família toda','Check-in com 4 pessoas']].map(([i2,a,b])=>row(i2,a,b)).join('')})}));
 });
 const PREMIOS={'Bola autografada':{n:'Bola do jogo autografada',p:1300,img:'bola.jpg'},'Foto no gramado':{n:'Foto no gramado',p:2200,img:'estadio.jpg'},'Camisa assinada':{n:'Camisa assinada pelo elenco',p:3000,img:'autografada.jpg'},'Visita ao vestiário':{n:'Visita ao vestiário',p:5000,img:'vestiario.jpg'}};
 ctl('P03',el=>{
@@ -238,7 +242,7 @@ ctl('P08',el=>{
   tap(b,()=>{let m=s.bolao?s.bolao.m:0,i=s.bolao?s.bolao.i:1;const draw=r=>{r.querySelector('[data-m]').textContent=m;r.querySelector('[data-i]').textContent=i};
    sheet({t:'Teu palpite',s:'Minuano x Inter · dom, 06/12',body:`<div class="row jc" style="gap:22px;align-items:center;padding:10px 0">${[['Minuano','m'],['Inter','i']].map(([n,k],j)=>`<div class="col ac" style="gap:8px"><b class="ln">${n}</b><div class="row" style="gap:10px;align-items:center"><button class="ap-x" data-d="${k}" aria-label="Menos">−</button><b class="ap-big" data-${k}>0</b><button class="ap-x" data-u="${k}" aria-label="Mais">+</button></div></div>${j?'':'<b class="ln" style="font-size:20px">x</b>'}`).join('')}</div>`,
     open:r=>{draw(r);$$('[data-d]',r).forEach(x=>x.onclick=()=>{if(x.dataset.d==='m')m=Math.max(0,m-1);else i=Math.max(0,i-1);draw(r)});$$('[data-u]',r).forEach(x=>x.onclick=()=>{if(x.dataset.u==='m')m=Math.min(9,m+1);else i=Math.min(9,i+1);draw(r)})},
-    acts:[{t:'Confirmar palpite',ic:'vote',fn:()=>{const first=!s.bolao;s.bolao={m,i};save();if(first)ganhar(10,'Palpite no bolão');toast('Palpite guardado: Minuano '+m+' x '+i+' Inter.');setTimeout(refresh,300)}}]})})}
+    acts:[{t:'Confirmar palpite',ic:'check',fn:()=>{const first=!s.bolao;s.bolao={m,i};save();if(first)ganhar(10,'Palpite no bolão');toast('Palpite guardado: Minuano '+m+' x '+i+' Inter.');setTimeout(refresh,300)}}]})})}
  $$('.ux5-chips .chip',el).forEach(c=>c.addEventListener('ap:sel',()=>{const t=c.textContent.trim();const rows=$$('.ux5-rk,[class*=ux5-rk]',el);if(t!=='Amigos')toast(t==='Geral'?'No ranking geral tu tá em 1.284º. Bora subir!':'Em Santa Rosa tu tá em 37º.')}));
  const tg=cont(el,'.tag','Grátis');if(tg)tap(tg,()=>toast('O bolão é grátis e não tem prêmio em dinheiro.'));
 });
@@ -252,19 +256,19 @@ ctl('P09',el=>{
 });
 ctl('P10',el=>{
  const s=A.D();const q=el.querySelector('.wr5-q');const vals=$$('.wr5-val',el);const btn=$$('.btn',el).pop();
- const frase=()=>((el.querySelector('.wr5-fr .chip.onw')||{}).textContent||'Vermelha desde 2009!').trim();
+ const frase=()=>((el.querySelector('.wr5-fr .chip.onw')||{}).textContent||'Vermelho desde 2009!').trim();
  const val=()=>{const o=el.querySelector('.wr5-val.on');return o?+o.querySelector('b').textContent.replace(/\D/g,''):220};
  const up=()=>{if(q)q.textContent='“'+frase()+'”';if(btn)btn.querySelector('span:last-of-type').textContent='Assumir por '+brl0(val())};
  el.addEventListener('ap:sel',up);up();
- if(s.prefeito){const p=el.querySelector('.wr5-prot');if(p)p.lastChild.textContent='Tu é a prefeita até '+s.prefeito.ate}
- tap(btn,b=>{const v=val();confirmar('Assumir Santa Rosa por '+brl0(v)+'?','Teu nome e tua frase vão pro mural por 24 h. Se alguém oferecer mais depois disso, o título passa.','Pagar e assumir',()=>busy(b,API.pagar(v,'cartao')).then(()=>{const ate=new Date(Date.now()+864e5);s.prefeito={v,frase:frase(),ate:'amanhã, '+hhmm(ate)};save();ganhar(50,'Prefeita de Santa Rosa');push('Tu é a prefeita colorada!','Santa Rosa · “'+frase()+'”');refresh()}),{ic:'star'})});
+ if(s.prefeito){const p=el.querySelector('.wr5-prot');if(p)p.lastChild.textContent=A.gen('Tu é o prefeito até ','Tu é a prefeita até ','Tu tá na prefeitura até ')+s.prefeito.ate}
+ tap(btn,b=>{const v=val();confirmar('Assumir Santa Rosa por '+brl0(v)+'?','Teu nome e tua frase vão pro mural por 24 h. Se alguém oferecer mais depois disso, o título passa.','Pagar e assumir',()=>busy(b,API.pagar(v,'cartao')).then(()=>{const ate=new Date(Date.now()+864e5);s.prefeito={v,frase:frase(),ate:'amanhã, '+hhmm(ate)};save();ganhar(50,A.gen('Prefeito','Prefeita','Na prefeitura')+' de Santa Rosa');push(A.gen('Tu é o prefeito colorado!','Tu é a prefeita colorada!','Tu assumiu a prefeitura!'),'Santa Rosa · “'+frase()+'”');refresh()}),{ic:'star'})});
 });
 
 /* ---------- indique e parceiros ---------- */
 ctl('P11',el=>{
- const s=A.D(),link='https://inter.plus/c/MARIANA10';
+ const s=A.D(),cod=s.novo?((s.user.nome||'').split(' ')[0].normalize('NFD').replace(/[^A-Za-z]/g,'').toUpperCase()||'COLORADO')+'10':'EDU10',link='https://inter.plus/c/'+cod;
  T(el,'Copiar link',b=>{try{navigator.clipboard.writeText(link)}catch(e){}b.querySelector('span:last-of-type').textContent='Link copiado!';pop(b);toast('Link copiado. Manda pros teus amigos colorados.');setTimeout(()=>{if(document.contains(b))b.querySelector('span:last-of-type').textContent='Copiar link'},2200)});
- T(el,'Compartilhar',()=>share('Vem pro Inter+ e vira sócio comigo! Usa meu código MARIANA10.',link));
+ T(el,'Compartilhar',()=>share('Vem pro Inter+ e vira sócio comigo! Usa meu código '+cod+'.',link));
  const l=btnByText(el,'Lembrar');if(l){if(s.lembretes.julia){l.textContent='Lembrada'}tap(l,()=>{if(s.lembretes.julia){toast('Tu já lembrou a Júlia hoje.');return}s.lembretes.julia=true;save();l.textContent='Lembrada';pop(l);toast('A Júlia vai receber um lembrete gentil.')})}
 });
 ctl('P12',el=>{
