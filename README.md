@@ -1,8 +1,8 @@
-# Colorado · Inter+ protótipo navegável v1.16.1
+# Colorado · Inter+ protótipo navegável v1.16.2
 
 Protótipo funcional do app **Inter+** (S.C. Internacional), no visual **Família Colorada**. Serve pra navegar e testar os fluxos antes do app nativo. Tudo que depende de integração (pagamento, catraca, Inter TV, sócio, loja) é **simulado**.
 
-**Versão v1.16.1 de teste (07/12/2026):** 132 telas, todas com layout. Novidades da Rodada 16: o Início rola (pendências com prazo, pontos, Loja, Inter TV e notícias, Teu clube) e, ao rolar, o conteúdo some aos poucos sob o topo, sem corte seco. Na v1.16.1, arrastar com o dedo no ingresso aberto volta a trocar de ingresso e tocar no QR liga o brilho máximo. Histórico completo em [APP.md](APP.md#versões).
+**Versão v1.16.2 de teste (07/12/2026):** 132 telas, todas com layout. Novidades da Rodada 16: o Início rola (pendências com prazo, pontos, Loja, Inter TV e notícias, Teu clube) e, ao rolar, o conteúdo some aos poucos sob o topo, sem corte seco. Na v1.16.1, arrastar com o dedo no ingresso aberto volta a trocar de ingresso e tocar no QR liga o brilho máximo. Na v1.16.2, o Edu ganhou foto nova, caracterizado como torcedor. Histórico completo em [APP.md](APP.md#versões).
 
 ## Documentos
 

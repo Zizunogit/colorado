@@ -1,6 +1,6 @@
 # Inter+ · App navegável
 
-Protótipo funcional do Inter+, o app do torcedor do S.C. Internacional, no visual Família Colorada. **Versão v1.16.1 de teste (07/12/2026).** Serve pra testar a navegação antes do app nativo, que só começa quando a interface estiver aprovada.
+Protótipo funcional do Inter+, o app do torcedor do S.C. Internacional, no visual Família Colorada. **Versão v1.16.2 de teste (07/12/2026).** Serve pra testar a navegação antes do app nativo, que só começa quando a interface estiver aprovada.
 
 - **No Claude:** Inter+, artifact privado do time
 - **Neste repositório:** `index.html`, que é o app inteiro num arquivo só, mais `img/`, os ícones e o `manifest.webmanifest`
@@ -91,6 +91,7 @@ Resultado da v1.16: qa2 sem erro nas 132 telas (390 × 844 e 360 × 640); saidas
 | Versão | Data | O que mudou |
 |---|---|---|
 | v1.16.1 | 07/12 | Ingresso aberto (J08): arrastar com o dedo volta a trocar o ingresso (também na lista de ingressos e no brilho máximo); tocar no QR liga o brilho máximo |
+| v1.16.2 | 07/12 | Nova foto do Edu: agora caracterizado como torcedor (camisa I 2026, polegar pra cima, em frente ao estádio), em todas as telas onde ele aparece |
 | v1.16 | 07/12 | Rodada 16: Início que rola (versão C) e o conteúdo some aos poucos sob o topo ao rolar (versão B) |
 | v1.15.1 | 04/12 | Um título só em todas as telas; ✓ de sucesso em círculo branco |
 | v1.15 | 04/12 | Rodada 15: rosa vira cinza claro, secundário com contorno, escolhido vermelho, faixa vermelha com o botão principal branco |
