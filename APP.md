@@ -1,6 +1,6 @@
 # Inter+ · App navegável
 
-Protótipo funcional do Inter+, o app do torcedor do S.C. Internacional, no visual Família Colorada. **Versão v1.16 de teste (07/12/2026).** Serve pra testar a navegação antes do app nativo, que só começa quando a interface estiver aprovada.
+Protótipo funcional do Inter+, o app do torcedor do S.C. Internacional, no visual Família Colorada. **Versão v1.16.1 de teste (07/12/2026).** Serve pra testar a navegação antes do app nativo, que só começa quando a interface estiver aprovada.
 
 - **No Claude:** Inter+, artifact privado do time
 - **Neste repositório:** `index.html`, que é o app inteiro num arquivo só, mais `img/`, os ícones e o `manifest.webmanifest`
@@ -81,6 +81,7 @@ node fonte/testes/e2e_pag.js               # pagamento único (sobe o próprio s
 node fonte/testes/base_cta.js              # botão principal no mesmo lugar em 11 fluxos × 4 tamanhos
 node fonte/testes/base_menu.js             # nada por baixo do menu ou da faixa do botão (4 tamanhos)
 node fonte/testes/telas_j06.js             # carteira de ingressos: troca de cartão
+node fonte/testes/j08_toque.js             # ingresso aberto: arrastar com o dedo e tocar no QR
 ```
 
 Resultado da v1.16: qa2 sem erro nas 132 telas (390 × 844 e 360 × 640); saidas sem tela sem saída (4 telas sem voltar nem menu de propósito: E01, E05, N03 e O02); base_menu 264 de 264; e2e_pag 52 de 52; base_cta 44 de 44; telas_j06 20 de 20.
@@ -89,6 +90,7 @@ Resultado da v1.16: qa2 sem erro nas 132 telas (390 × 844 e 360 × 640); saidas
 
 | Versão | Data | O que mudou |
 |---|---|---|
+| v1.16.1 | 07/12 | Ingresso aberto (J08): arrastar com o dedo volta a trocar o ingresso (também na lista de ingressos e no brilho máximo); tocar no QR liga o brilho máximo |
 | v1.16 | 07/12 | Rodada 16: Início que rola (versão C) e o conteúdo some aos poucos sob o topo ao rolar (versão B) |
 | v1.15.1 | 04/12 | Um título só em todas as telas; ✓ de sucesso em círculo branco |
 | v1.15 | 04/12 | Rodada 15: rosa vira cinza claro, secundário com contorno, escolhido vermelho, faixa vermelha com o botão principal branco |

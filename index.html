@@ -7209,6 +7209,8 @@ ctl('J07',el=>{
 let qrTimer=null;
 function carrossel(scr,parts,n,onGo){ /* arrastar move as peças junto com o dedo; soltou longe, troca */
  let x0=null,dx=0,id=null;const move=v=>parts().forEach(p=>{p.style.transform=v?`translateX(${v}px)`:'';p.style.transition=v?'none':''});
+ /* v1.16.1 · no celular o navegador cancelava o arrasto (pointercancel) porque a tela não dizia que o gesto de lado é dela: agora o lado é do app e o de cima pra baixo continua rolando */
+ scr.style.touchAction='pan-y';scr.style.userSelect='none';scr.style.webkitUserSelect='none';
  scr.addEventListener('pointerdown',e=>{if(e.target.closest('.rbtn,button,input,.btn,.wb,.dot,.ap-bx')||n()<2)return;x0=e.clientX;dx=0;id=e.pointerId});
  scr.addEventListener('pointermove',e=>{if(x0===null||e.pointerId!==id)return;const z=scr.getBoundingClientRect().width/390;dx=(e.clientX-x0)/z;if(Math.abs(dx)>4)move(dx*.9)});
  const end=e=>{if(x0===null)return;x0=null;if(Math.abs(dx)>60){onGo(dx<0?1:-1,true)}else{if(!A.calm())parts().forEach(p=>p.animate([{transform:`translateX(${dx*.9}px)`},{transform:'none'}],{duration:220,easing:'cubic-bezier(.2,.8,.2,1)'}));move(0)}if(Math.abs(dx)>4){scr.dataset.sw=1;setTimeout(()=>delete scr.dataset.sw,60)}dx=0};
@@ -7261,7 +7263,8 @@ ctl('J08,X03',el=>{
  if(clk)qrTimer=setInterval(()=>{if(!document.contains(clk)){clearInterval(qrTimer);return}sec--;if(sec<0){sec=29;novoQR();const bx=el.querySelector('.ap-bright');if(bx)bx.querySelector('.ap-bq').innerHTML=A.qr(310);if(!A.calm()&&qrb)qrb.animate([{opacity:.2},{opacity:1}],{duration:300})}
   clk.textContent='0:'+String(sec).padStart(2,'0');const bt=el.querySelector('.ap-bt b');if(bt)bt.textContent=clk.textContent},1000);
  rb(el,'sun').forEach(h=>{h.setAttribute('aria-label','Brilho máximo');tap(h,()=>brilho(el,{draw:drawB}))});
- if(qrb)tap(qrb.closest('.ux-qrc'),()=>brilho(el,{draw:drawB}));
+ /* v1.16.1 · tocar no QR também liga o brilho máximo (como o sol) */
+ const qrc=qrb&&qrb.closest('.ux-qrc');if(qrc){qrc.setAttribute('role','button');qrc.setAttribute('aria-label','Brilho máximo: mostrar o QR em tela cheia');qrc.style.cursor='pointer';tap(qrc,()=>brilho(el,{draw:drawB}))}
 });
 /* vaga e carteirinha: brilho máximo com um QR só */
 ctl('D05,S04',el=>{

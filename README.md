@@ -1,8 +1,8 @@
-# Colorado · Inter+ protótipo navegável v1.16
+# Colorado · Inter+ protótipo navegável v1.16.1
 
 Protótipo funcional do app **Inter+** (S.C. Internacional), no visual **Família Colorada**. Serve pra navegar e testar os fluxos antes do app nativo. Tudo que depende de integração (pagamento, catraca, Inter TV, sócio, loja) é **simulado**.
 
-**Versão v1.16 de teste (07/12/2026):** 132 telas, todas com layout. Novidades da Rodada 16: o Início rola (pendências com prazo, pontos, Loja, Inter TV e notícias, Teu clube) e, ao rolar, o conteúdo some aos poucos sob o topo, sem corte seco. Histórico completo em [APP.md](APP.md#versões).
+**Versão v1.16.1 de teste (07/12/2026):** 132 telas, todas com layout. Novidades da Rodada 16: o Início rola (pendências com prazo, pontos, Loja, Inter TV e notícias, Teu clube) e, ao rolar, o conteúdo some aos poucos sob o topo, sem corte seco. Na v1.16.1, arrastar com o dedo no ingresso aberto volta a trocar de ingresso e tocar no QR liga o brilho máximo. Histórico completo em [APP.md](APP.md#versões).
 
 ## Documentos
 
@@ -66,6 +66,7 @@ node fonte/testes/e2e_pag.js               # pagamento único (Pix, cartão, sal
 node fonte/testes/base_cta.js              # botão principal sempre no mesmo lugar (4 tamanhos)
 node fonte/testes/base_menu.js             # nada fica por baixo do menu nem da faixa do botão (4 tamanhos)
 node fonte/testes/telas_j06.js             # carteira de ingressos: troca de cartão ao arrastar
+node fonte/testes/j08_toque.js             # ingresso aberto: arrastar com o dedo e tocar no QR
 ```
 
 O `e2e2b.js` é da v1.5 e espera janelinhas que viraram telas: fica só como histórico.
