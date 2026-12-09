@@ -5,7 +5,7 @@
 html,body{height:100%;margin:0}
 body{background:var(--deep);font-family:Montserrat,system-ui,sans-serif;overflow:hidden;overscroll-behavior:none}
 #app{position:fixed;inset:0;display:grid;place-items:center}
-#ph{position:relative;width:calc(390px*var(--k));height:calc(var(--H)*1px*var(--k));overflow:hidden;background:var(--red);isolation:isolate}
+#ph{position:relative;width:calc(390px*var(--k));height:calc((var(--H) - var(--sbo,0))*1px*var(--k));overflow:hidden;background:var(--red);isolation:isolate}
 body.dk #ph{border-radius:calc(44px*var(--k));box-shadow:0 0 0 calc(10px*var(--k)) #1d070b,0 30px 80px -20px rgba(0,0,0,.6)}
 #vp{position:absolute;left:0;top:0;width:390px;height:calc(var(--H)*1px);zoom:var(--k);overflow:hidden}
 #vp.tall{overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}
@@ -48,6 +48,8 @@ body.tab #vp .hfz .r9-tg{display:flex}
 body.tab #vp .hfz .r9-nar{display:block}
 /* celular de verdade: o relógio e a barrinha são do aparelho */
 body.mb #vp .sb,body.mb #vp .hind{visibility:hidden}
+/* v1.16.3 · sem a barra de status simulada, a tela sobe a altura dela (--sbo, calculado no fit) */
+body.mb #vp,body.mb #ov{top:calc(var(--sbo,0)*-1px)}
 #vp .ap-cap::placeholder{color:#B9A8A8}
 
 /* rolagem dentro da folha branca, com as barras de baixo paradas */

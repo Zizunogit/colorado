@@ -722,3 +722,30 @@
 .hfz .r16h-at .tile{height:84px;cursor:pointer}
 /* tablet: a fileira vai de ponta a ponta da folha larga (não corta seco na borda da coluna) */
 body.wd #vp>.hfz:not(.dev11-2c) .r16h-car{margin-left:calc(-20px - var(--ox,0)*1px);margin-right:calc(-20px - var(--ox,0)*1px);padding-left:calc(20px + var(--ox,0)*1px);padding-right:calc(20px + var(--ox,0)*1px);scroll-padding:0 calc(20px + var(--ox,0)*1px)}
+
+/* ===== v1.18 · Inter+ Operação (app separado) ===== */
+/* O07/O08: abertura e login do torcedor no vinho — a tela troca o --red pelo vinho (fundo, faixa de baixo e botões que usam o --red) */
+.hfz .scr.op-vinho{--red:#992132;background:#992132}
+.hfz .scr.op-vinho .blobs g{fill:#4D0F1A;opacity:.35}
+/* O09 · escolher o posto (visual de operação: bordô, peças translúcidas) */
+.hfz .op9-av{width:52px;height:52px;border-radius:50%;background:rgba(255,255,255,.12);color:#fff;display:grid;place-items:center;font:800 16px Montserrat;flex:none}
+.hfz .op9-list{position:absolute;left:20px;right:20px;display:flex;flex-direction:column;gap:12px}
+.hfz .op9-row{display:flex;align-items:center;gap:14px;min-height:76px;padding:12px 14px 12px 12px;border-radius:24px;background:rgba(255,255,255,.08);color:#fff;cursor:pointer}
+.hfz .op9-row b{font:800 16px Montserrat}.hfz .op9-row span{font:500 12.5px Montserrat;opacity:.85}
+.hfz .op9-ic{width:52px;height:52px;border-radius:50%;background:#fff;color:#992132;display:grid;place-items:center;flex:none}
+.hfz .op9-go{width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.12);display:grid;place-items:center;flex:none;opacity:1!important}
+.hfz .op9-row:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.hfz .op9-note{display:flex;gap:8px;align-items:flex-start;margin:4px 4px 0;color:rgba(255,255,255,.85);font:500 12.5px/1.4 Montserrat}
+.hfz .op9-note.dk{color:var(--ink2);margin:6px 0 0}
+.hfz .op9-list .op9-rev{align-self:center;margin-top:6px;color:rgba(255,255,255,.8);border-color:rgba(255,255,255,.35)}
+/* O10 · painel do clube no celular */
+.hfz .op10-jg{font:800 20px/1.15 Montserrat;color:#4D0F1A;letter-spacing:-.02em}
+.hfz .op10-kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.hfz .op10-kpi{display:flex;flex-direction:column;gap:3px;padding:14px;border-radius:20px;background:var(--rose)}
+.hfz .op10-kpi span{font:600 12px Montserrat;color:var(--ink2)}.hfz .op10-kpi b{font:800 22px Montserrat;color:#4D0F1A;letter-spacing:-.02em}
+.hfz .op10-kpi small{font:500 11.5px/1.3 Montserrat;color:var(--ink2)}
+.hfz .op10 .pbar{height:6px;border-radius:3px;background:#E2DAD8;overflow:hidden;margin-top:6px}.hfz .op10 .pbar i{display:block;height:100%;background:var(--red);border-radius:3px}
+.hfz .op10-pnl{display:flex;flex-direction:column;gap:10px;padding:16px;border-radius:20px;background:var(--rose)}
+.hfz .op10-hb{display:grid;grid-template-columns:72px 1fr 38px;align-items:center;gap:10px;font:600 12.5px Montserrat;color:#4D0F1A}
+.hfz .op10-hb .pbar{margin:0}.hfz .op10-hb b{text-align:right}
+.hfz .op10-tr{font:500 13px Montserrat;color:#4D0F1A;padding:4px 0}.hfz .op10-tr b{font-weight:800}

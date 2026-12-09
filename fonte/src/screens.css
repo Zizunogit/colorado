@@ -269,8 +269,11 @@
 .hfz .hind.w{background:var(--wine)}
 .hfz .sheet{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:44% 44% 0 0 / 40px 40px 0 0;z-index:3}
 .hfz .tt{position:absolute;left:20px;display:flex;flex-direction:column;color:#fff;z-index:2}
-.hfz .tl{font:300 36px/1 Montserrat;letter-spacing:-.03em;color:rgba(255,255,255,.75)}
-.hfz .tb{font:800 36px/1.02 Montserrat;letter-spacing:-.04em}
+.hfz .tl{font:300 30px/1 Montserrat;letter-spacing:-.03em;color:rgba(255,255,255,.75)}
+.hfz .tb{font:800 30px/1.02 Montserrat;letter-spacing:-.04em}
+/* v1.17 (pedido direto): título de 30 px; quando divide a altura com botões redondos (Início, telas-raiz), fica no meio deles
+   e termina 16 px antes do primeiro botão — o que não cabe ganha reticências (ver t1Sobe no app.js) */
+.hfz .tt.t1-lim>.tl,.hfz .tt.t1-lim>.tb{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 .hfz .tw{font:800 26px/1.08 Montserrat;letter-spacing:-.03em;color:var(--wine);margin:0}
 .hfz .price{font:800 30px/1 Montserrat;letter-spacing:-.03em;color:var(--wine)}
 .hfz .ln{font:700 15px/1.25 Montserrat;color:var(--deep)}

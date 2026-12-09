@@ -4,7 +4,10 @@
    Tudo que dependeria de integração (pagamento, Pix, login, pedidos, ingresso) é simulado em API.* */
 (function(){
 'use strict';
-const SC=window.SCREENS,byId=Object.fromEntries(SC.map(s=>[s.id,s])),HF=window.HF,I=FC.H.i;
+/* v1.18 · dois apps do mesmo código: o do torcedor (Inter+) e o de operação (Inter+ Operação, window.APP_OP=1 no build_op.py).
+   Cada um só enxerga as próprias telas (módulo 'ope' = operação) e guarda os dados numa chave própria. */
+const OP=!!window.APP_OP;
+const SC=window.SCREENS.filter(s=>OP?s.m==='ope':s.m!=='ope'),byId=Object.fromEntries(SC.map(s=>[s.id,s])),HF=window.HF,I=FC.H.i;
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const brl=v=>'R$ '+Number(v).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
@@ -15,7 +18,7 @@ const ddmm=(d=new Date())=>d.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 
 /* ---------- dados salvos no aparelho ---------- */
-const KEY='interplus.app.v1';
+const KEY=OP?'interplus.operacao.v1':'interplus.app.v1';
 /* conta de exemplo: Eduardo Costa (Edu), Sócio Vermelho desde 2009; a família é a Mariana (esposa), o Pedro, a Ana e o Carlos (pai) */
 const SEED=()=>({v:2,logged:false,
  user:{nome:'Eduardo Costa',email:'eduardo.costa@email.com',cidade:'Santa Rosa, RS',genero:'Masculino'},
@@ -109,17 +112,23 @@ function aparelho(){const W=innerWidth,Hv=innerHeight,toque=matchMedia('(pointer
  if(matchMedia('(max-width:560px),(pointer:coarse) and (max-width:900px)').matches)return 'cel';
  return 'pc'}
 const mobile=()=>aparelho()!=='pc';
+/* altura da área segura no alto (entalhe/relógio do aparelho), em px da tela; 0 no navegador comum */
+let _sat;function safeTop(){if(!_sat){_sat=document.createElement('div');_sat.style.cssText='position:fixed;top:0;left:0;width:0;height:env(safe-area-inset-top,0px);visibility:hidden;pointer-events:none';document.body.appendChild(_sat)}return _sat.getBoundingClientRect().height||0}
 const KB_PE=1.3,KB_DEITA=1.12;  /* escala máxima no tablet em pé e deitado */
 function fit(){
  const ap=aparelho(),mb=ap!=='pc',W=innerWidth,Hv=innerHeight,deitado=W>Hv,B=document.body.classList;
  B.toggle('mb',mb);B.toggle('dk',!mb);B.toggle('tab',ap==='tab');B.toggle('deitado',ap==='tab'&&deitado);
- let k,H,Wu=390;
+ let k,H,Wu=390,sbo=0;
  if(ap==='cel'){k=W/390;H=Math.round(Hv/k)}
  else if(ap==='tab'){k=deitado?Math.min(KB_DEITA,Hv/640):Math.min(KB_PE,W/390);Wu=+(W/k).toFixed(2);H=+(Hv/k).toFixed(2)}
  else{k=Math.min(1,(innerHeight-40)/844,(innerWidth-40)/390);H=844}
+ /* v1.16.3 · no aparelho de verdade o relógio e a bateria são do próprio aparelho: a faixa de 47 px que o desenho
+    guarda pra barra de status simulada sobe pra fora da tela, deixando 20 px acima dos botões do topo (a margem
+    das laterais); com entalhe (app instalado), desconta a área segura do aparelho */
+ if(mb){sbo=Math.max(0,Math.round(38-safeTop()/k));H=+(H+sbo).toFixed(2)}
  B.toggle('wd',Wu>390);
  const R=document.documentElement.style;
- R.setProperty('--k',k.toFixed(4));R.setProperty('--H',H);R.setProperty('--Wu',Wu);R.setProperty('--ox',((Wu-390)/2).toFixed(1));
+ R.setProperty('--k',k.toFixed(4));R.setProperty('--H',H);R.setProperty('--sbo',sbo);R.setProperty('--Wu',Wu);R.setProperty('--ox',((Wu-390)/2).toFixed(1));
  if(cur){const e=[...vp.children].pop();layout(e)}
 }
 
@@ -869,14 +878,16 @@ window.AP={st,save,nav,gen,SEED,SEED_NOVO,refresh,adversario,advTxt,baixar,fadeH
 window.AP.corta=id=>{const k=stack.lastIndexOf(id);if(k>=0)stack.length=k+1};
 
 /* ---------- revisão do protótipo (fica dentro de Mais) ---------- */
+/* v1.18 · fluxos de cada app: no do torcedor somem as telas de operação; no de operação, só os fluxos de operação */
+const fluxos=()=>window.FLOWS.map(([t,ids])=>{const l=ids.split(',');return [t,OP?(l.every(id=>byId[id])?l:[]):l.filter(id=>byId[id])]}).filter(([,l])=>l.length>1).map(([t,l])=>[t,l.join(',')]);
 function revisao(tab='tel'){
- const rv=$('#rv'),M=window.MODS,F=window.FLOWS;
+ const rv=$('#rv'),M=window.MODS,F=fluxos();
  const telas=M.map(([k,l])=>{const it=SC.filter(s=>s.m===k);return it.length?`<h4>${esc(l)}</h4>`+it.map(s=>HF[s.id]?`<button class="it" data-id="${s.id}"><i>${s.id}</i>${esc(s.n)}</button>`:`<button class="it" disabled title="Tela nova da Onda 5, ainda em rascunho no Mapa" style="opacity:.45;cursor:default"><i>${s.id}</i>${esc(s.n)} · rascunho</button>`).join(''):''}).join('');
  const flux=F.map(([t,ids],k)=>`<div class="fl"><div class="row2"><b>${esc(t)}</b><span class="pc">${ids.split(',').length} telas</span></div><small>${ids.split(',').join(' → ')}</small><button class="gob" data-f="${k}">Começar esse fluxo</button></div>`).join('');
  const dados=`<div class="act"><p>Nesta versão, tudo que dependeria do clube ou de outra empresa é simulado: pagamento, Pix, ingresso, pedidos, login e publicação. O que tu faz fica salvo só neste aparelho.</p>
  <button data-x="adv">Adversário dos jogos: ${advOn()?'Corinthians (demonstração)':'Minuano FC (oficial)'} · trocar</button>
- <button data-x="novo">${st.novo?'Recomeçar a conta nova':'Ver como conta nova'}</button>
- <button data-x="reset">Recomeçar com os dados de exemplo${st.novo?' (Edu)':''}</button><button class="dg" data-x="sair">Sair da conta</button></div>`;
+ ${OP?'':`<button data-x="novo">${st.novo?'Recomeçar a conta nova':'Ver como conta nova'}</button>`}
+ <button data-x="reset">Recomeçar com os dados de exemplo${st.novo&&!OP?' (Edu)':''}</button><button class="dg" data-x="sair">Sair da conta</button></div>`;
  rv.innerHTML=`<div class="pn" role="dialog" aria-modal="true" aria-label="Revisão do protótipo"><div class="hd"><div><b>Revisão do protótipo</b><small>${SC.filter(s=>HF[s.id]).length} telas prontas · ${SC.filter(s=>!HF[s.id]).length} em rascunho (Onda 5) · versão navegável. Abra qualquer tela ou siga um fluxo.</small></div><button class="x" aria-label="Fechar">×</button></div>
  <div class="tb"><button data-t="tel" aria-pressed="${tab==='tel'}">Telas</button><button data-t="flu" aria-pressed="${tab==='flu'}">Fluxos</button><button data-t="dad" aria-pressed="${tab==='dad'}">Dados</button></div>
  <div class="ls">${tab==='tel'?telas:tab==='flu'?flux:dados}</div></div>`;
@@ -886,14 +897,16 @@ $('#rv').addEventListener('click',e=>{
  const rv=$('#rv');if(e.target===rv||e.target.closest('.x')){rv.classList.remove('on');return}
  const t=e.target.closest('[data-t]');if(t){revisao(t.dataset.t);return}
  const it=e.target.closest('.it');if(it){rv.classList.remove('on');nav(it.dataset.id);return}
- const f=e.target.closest('[data-f]');if(f){rv.classList.remove('on');const ids=window.FLOWS[+f.dataset.f][1].split(',');nav(ids[0]);toast('Segue o fluxo tocando na tela.');return}
+ const f=e.target.closest('[data-f]');if(f){rv.classList.remove('on');const ids=fluxos()[+f.dataset.f][1].split(',');nav(ids[0]);toast('Segue o fluxo tocando na tela.');return}
  const x=e.target.closest('[data-x]');if(!x)return;
  if(x.dataset.x==='adv'){st.adversario=advOn()?'min':'cor';save();revisao('dad');refresh();toast(advOn()?'Todos os jogos agora são contra o Corinthians.':'De volta ao Minuano FC, o adversário oficial.');return}
  if(x.dataset.x==='novo'){window.AP.contaNova({logged:true},true);return}
  if(x.dataset.x==='reset'){if(x.dataset.ok){window.AP.reset();return}x.dataset.ok=1;x.textContent='Toca de novo pra confirmar';return}
- if(x.dataset.x==='sair'){st.logged=false;save();rv.classList.remove('on');stack=[];nav('E01',{root:true})}
+ if(x.dataset.x==='sair'){st.logged=false;save();rv.classList.remove('on');stack=[];nav(OP?'O07':'E01',{root:true})}
 });
 addEventListener('keydown',e=>{if(e.key==='Escape'){$('#rv').classList.remove('on');closeSheet()}});
+/* v1.18 · no app de operação a revisão fica no fim da escolha do posto (O09) */
+ctl('O09',el=>{const sh=el.querySelector('.op9-list');if(!sh)return;const b=document.createElement('button');b.className='ap-rev op9-rev';b.dataset.act='1';b.innerHTML=`${I('grid','s')}<span>Revisão do protótipo</span>`;b.addEventListener('click',e=>{e.stopPropagation();revisao()});sh.appendChild(b)});
 ctl('I03',el=>{const sh=el.querySelector('.sheet>div');if(!sh)return;const b=document.createElement('button');b.className='ap-rev';b.dataset.act='1';b.innerHTML=`${I('grid','s')}<span>Revisão do protótipo</span>`;b.addEventListener('click',e=>{e.stopPropagation();revisao()});sh.appendChild(b)});
 
 /* ---------- começar ---------- */
@@ -901,10 +914,11 @@ addEventListener('resize',()=>{fit()});
 window.AP.start=()=>{
  fit();
  const h=location.hash.slice(1);
- let first=st.logged?(byId[h]&&HF[h]?h:'I01'):'E01';
- if(st.logged&&window.AP.guarda){const g=window.AP.guarda(first);if(g&&byId[g]&&HF[g])first=g}
+ const home=OP?'O09':'I01';
+ let first=st.logged?(byId[h]&&HF[h]?h:home):(OP?'O07':'E01');
+ if(st.logged&&!OP&&window.AP.guarda){const g=window.AP.guarda(first);if(g&&byId[g]&&HF[g])first=g}
  cur=first;
- if(st.logged&&first!=='I01'){history.replaceState({ap:1},'','#I01');history.pushState({ap:1},'','#'+first);stack=['I01']}
+ if(st.logged&&first!==home){history.replaceState({ap:1},'','#'+home);history.pushState({ap:1},'','#'+first);stack=[home]}
  else history.replaceState({ap:1},'','#'+first);
  show(first,'none');
 };
@@ -914,13 +928,29 @@ window.AP.start=()=>{
    ou acima (fileira, ✓, estrela), o indicador, o menu, a folha só sobe a borda de cima (a base é presa no bottom) e os botões soltos na base do F03 e do C04.
    Peças com o top na classe (chips do F06/F08, foto do A02, placa e cartão do D04, produtos do L04) sobem pelo top medido. */
 const T1_CSS='.mo5-chips,.mo5-ph1,.mo-sign,.mo-game,.ux-fl';
+/* v1.17 · título e botões redondos na mesma altura: o título para 16 px antes do primeiro botão (o resto vira reticências) */
+function t1Lim(scr,tt){tt.classList.remove('t1-lim');tt.style.maxWidth='';
+ const r=tt.getBoundingClientRect();if(!r.width)return;const z=r.width/(tt.offsetWidth||1);
+ const bs=$$('.rbtn,.ap-pill,[class*=pill]',scr).filter(b=>!b.closest('.sheet,.menu,.tt')&&b.offsetWidth).map(b=>b.getBoundingClientRect()).filter(b=>b.left>r.left+40&&b.top<r.bottom-4&&b.bottom>r.top+4);
+ if(!bs.length)return;const L=Math.min(...bs.map(b=>b.left));tt.style.maxWidth=Math.max(120,Math.floor((L-r.left)/z-16))+'px';tt.classList.add('t1-lim')}
 function t1Sobe(el){
  const scr=el.querySelector(':scope>.scr');if(!scr)return;
  const tt=scr.querySelector(':scope>.tt:not(.ui13-sr),:scope>:not(.sheet)>.tt:not(.ui13-sr)');if(!tt)return;
- const dy=tt.classList.contains('c')?-42:8,box=tt.parentElement===scr?tt:tt.parentElement;
+ /* v1.17 (pedido direto): título de 30 px (60,6 de altura; o desenho original era 40 px, 80,8): o que vem depois sobe 20.
+    Telas-raiz (título no top 64): o título vai pro meio da fileira de botões (centro 84 → top 54) e o resto sobe mais 10. */
+ let dy=tt.classList.contains('c')?-30:20;const box=tt.parentElement===scr?tt:tt.parentElement;
  const t0=box===tt?parseFloat(tt.style.top)||0:parseFloat(box.style.top)||parseFloat(tt.style.top)||0;
+ if(Math.abs(t0-64)<1){if(box===tt)tt.style.top='54px';else if(box.style.top)box.style.top='54px';else tt.style.top='54px';dy+=10}
+ t1Lim(scr,tt);
+ const mv=[];
  const sobe=k=>{for(;k;k=k.nextElementSibling){if(k.matches('.okt,.hind,.menu,.wr-acts,.ui10-acts,.ui10-note'))continue;
-  if(!k.style.top&&k.matches(T1_CSS)){k.style.top=(parseFloat(getComputedStyle(k).top)-dy)+'px';continue}
-  const m=/^(-?[\d.]+)px$/.exec(k.style.top||'');if(!m||+m[1]<=t0+4)continue;k.style.top=(+m[1]-dy)+'px'}};
- if(box!==tt)sobe(tt.nextElementSibling);sobe(box.nextElementSibling)}
+  if(!k.style.top&&k.matches(T1_CSS)){k.style.top=(parseFloat(getComputedStyle(k).top)-dy)+'px';mv.push(k);continue}
+  const m=/^(-?[\d.]+)px$/.exec(k.style.top||'');if(!m||+m[1]<=t0+4)continue;k.style.top=(+m[1]-dy)+'px';mv.push(k)}};
+ if(box!==tt)sobe(tt.nextElementSibling);sobe(box.nextElementSibling);
+ /* v1.17 · espaço entre o título e o bloco logo abaixo: 24 px (grade de 8). Só acerta quando o bloco vem colado (menos de 32 px);
+    espaço maior é de propósito (foto entre o título e a folha) e fica como está. */
+ const y0=k=>(k.parentElement===scr?0:k.parentElement.offsetTop)+k.offsetTop;
+ const tb=y0(tt)+tt.offsetHeight;
+ const blocos=mv.filter(k=>k.offsetHeight&&y0(k)>=tb-8&&(k.matches('.sheet,.btn,.rbtn,.card')||k.textContent.trim()||k.querySelector('img')||k.tagName==='IMG'));
+ if(blocos.length){const g=Math.min(...blocos.map(y0))-tb;if(g<32&&Math.abs(g-24)>.5){const ex=24-g;mv.forEach(k=>{k.style.top=(parseFloat(k.style.top)+ex)+'px'})}}}
 })();

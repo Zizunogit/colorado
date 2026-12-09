@@ -2459,7 +2459,7 @@ window.MODS=[
  ['ent','Entrada e conta',0],['ini','Início e navegação',0],['ing','Jogos e ingressos',1],['dia','Dia de jogo',1],
  ['soc','Sócio',1],['fam','Família Colorada',1],['car','Carteira e pagamentos',0],['loj','Loja',2],
  ['pts','Pontos, prêmios e novas receitas',3],['con','Conteúdo e Inter TV',4],['com','Perfil e comunidade',4],
- ['clu','Clube e atendimento',4],['seg','Colorada Segura',1],['est','Estados do app',0],['ope','Operação do clube',0]
+ ['clu','Clube e atendimento',4],['seg','Colorada Segura',1],['est','Estados do app',0],['ope','Inter+ Operação · app separado',0]
 ];
 window.SCREENS=[
 /* ---------- Entrada e conta ---------- */
@@ -2607,6 +2607,10 @@ window.SCREENS=[
 {id:'A07',n:'Meus chamados',r:'/atendimento/chamados',m:'clu',o:5,s:'mel',d:'Rodada 13: chamados por situação (esperando tua resposta, em andamento, resolvidos) com chips. Todos os chamados e manifestações, com situação e prazo. Hoje é uma janelinha.',top:['hdr|Meus chamados'],body:['rows|3|OUV-2026-0153,CHA-4821,CHA-3307|Respondida,Aberto,Resolvido']},
 {id:'A08',n:'Documentos e dúvidas',r:'/clube/documentos',m:'clu',o:5,s:'mel',d:'Rodada 13 (A): Documentos e Dúvidas em chips, abertos pelos chips da A01. Estatuto, regulamentos, balanço e perguntas frequentes, nas abas do Clube. Hoje cada aba abre uma janelinha.',top:['hdr|Documentos do clube'],body:['chips|Documentos|Dúvidas','rows|3|Estatuto social,Regulamento das eleições,Balanço 2025|PDF · 2,1 MB,PDF · 640 KB,PDF · 3,4 MB']},
 {id:'O06',n:'Portão · digitar código',r:'/portao/codigo',m:'ope',o:5,s:'mel',d:'Rodada 13 (A): o operador digita o código (ou o CPF) quando o QR não lê; código certo libera (O02). Quando o QR não lê: o operador digita o código do ingresso e confere. Hoje é uma janelinha.',top:['hdr|Digitar código'],body:['in|Código do ingresso','kb|','btn|Conferir']},
+{id:'O07',n:'Operação · abertura',r:'/operacao (antes do login)',m:'ope',o:6,s:'mel',d:'v1.18 · app separado Inter+ Operação (pedido direto, 09/12). Mesma abertura do torcedor, no vinho; o personagem da capa vai ser trocado (pendência na Mesa).',top:['sp|20','img|330|Personagem da capa (a trocar)'],body:['h|Inter+ Operação','p|2','sp|8','btn|Entrar']},
+{id:'O08',n:'Operação · entrar',r:'/operacao/entrar',m:'ope',o:6,s:'mel',d:'v1.18 · mesmo login do torcedor, no vinho. Conta de funcionário criada pelo clube (sem "Criar conta").',f:['N'],top:['hdr|Entrar'],body:['in|E-mail ou matrícula','in|Senha','tx|Esqueci minha senha','btn2|Google','btn2|Apple','btn|Entrar']},
+{id:'O09',n:'Operação · escolher o posto',r:'/operacao/posto',m:'ope',o:6,s:'mel',d:'v1.18 · depois do login, o funcionário escolhe onde trabalha hoje. Provisório: no app nativo só aparecem os postos liberados pro login (perfil de acesso).',top:['t|Onde tu|trabalha hoje?'],body:['rows|4|Portão,Bar e loja,Central de segurança,Painel do clube|Ler ingressos,Fila de pedidos,Pedidos de ajuda,Vendas e presença','tx|Só os postos liberados pro teu login']},
+{id:'O10',n:'Painel do clube · celular',r:'/operacao/painel',m:'ope',o:6,s:'mel',d:'v1.18 · o painel do clube (O05) responsivo, dentro do app de operação. A versão web, só do painel, vem depois e usa o mesmo login.',top:['t|Painel|do clube'],body:['card|60|Jogo de hoje · Portões abertos','grid|2|4|Check-ins,Vendas do dia,Pedidos no bar,Sócios em dia','card|120|Entradas por portão','card|100|Últimas vendas']},
 ];
 window.FLOWS=[
  ['Criar conta','E01,E03,E07,E04,E05'],
@@ -2618,6 +2622,9 @@ window.FLOWS=[
  ['Ponto vira prêmio','P01,P03,P04'],
  ['Loja com retirada no estádio','L01,L02,L03,L04'],
  ['Pedir ajuda no estádio','G01,G02,O04'],
+ ['Operação: entrar e ler ingresso','O07,O08,O09,O01,O02'],
+ ['Operação: bar e segurança','O09,O03,O09,O04'],
+ ['Operação: painel do clube','O09,O10'],
 ];
 
 /* Navegação do protótipo: [texto do elemento ou @seletor, tela de destino]. 'back' volta uma tela. */

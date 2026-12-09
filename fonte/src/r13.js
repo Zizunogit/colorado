@@ -1734,3 +1734,67 @@ window.R13L({I01:[['@[data-r16=men]','S05'],['@[data-r16=pal]','J12'],['@[data-r
  ['@[data-r16=tv]','N01'],['@[data-r16=radio]','N02'],['@[data-r16=pts]','P01'],['@[data-r16=fim]','I03'],['@[data-r16=mais-L01]','L01'],['@[data-r16=mais-N04]','N04'],
  ['@[data-r16=mis-mais]','P02'],['@[data-r16=c-par]','P12']]});
 })();
+
+/* ======================= v1.18 · Inter+ Operação (app separado, pedido direto de 09/12) =======================
+   O07 abertura e O08 entrar: as mesmas telas do torcedor (E01/E02), no vinho (.op-vinho troca o --red da tela pelo vinho).
+   O personagem da capa (O07) vai ser trocado num segundo momento: pendência na Mesa.
+   O09 escolher o posto: provisória. No app nativo, a lista mostra só os postos liberados pro login (perfil de acesso, a confirmar
+   com a equipe de integração); aqui aparecem os quatro pra navegar no protótipo.
+   O10 painel do clube no celular: o O05 (computador) refeito em coluna; a versão web só do painel vem depois, com o mesmo login. */
+(function(){
+const {i,IMG,R,SB,BLOBS,SHEET,HI,TT,BTN,BTN2,RB,TAG,CREST}=FC.H;const {FLD,TOPROW}=window.HFH;
+const ESC=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const DK='background:rgba(255,255,255,.12);color:#fff';
+
+HF.O07=()=>`<div class="scr op-vinho">${BLOBS(0)}${SB()}
+${CREST(46,'position:absolute;left:20px;top:58px')}
+${IMG('casal.webp','position:absolute;left:50%;transform:translateX(-50%);top:110px;height:420px;width:auto','Personagem da capa (provisório)')}
+${R.burst('left:22px;top:180px',-20)}${R.star('right:40px;top:150px',32)}${R.ast('right:28px;top:330px')}${R.arc('left:150px;top:110px')}
+${SHEET(500,`<div class="col ac tc" style="padding:42px 30px 0;gap:12px"><h2 class="tw" style="font-size:32px">Inter+ Operação</h2><p class="pa" style="max-width:300px;font-size:13.5px">Portão, bar, segurança e painel do clube num app só, pra quem faz o jogo acontecer.</p>${BTN('Entrar','','width:100%;margin-top:10px')}<span class="pa" style="font-size:12px">Acesso só pra quem trabalha no clube.</span></div>`)}${HI(1)}</div>`;
+
+HF.O08=()=>`<div class="scr op-vinho">${BLOBS(1)}${SB()}
+${TOPROW(RB('back'),CREST(46,'margin-top:3px'))}${R.star('right:90px;top:74px',26)}
+${TT('Bem-vindo','de volta','top:122px')}
+${SHEET(250,`<div class="col" style="padding:40px 22px 0;gap:12px">
+${FLD('E-mail ou matrícula','jorge.silva · 048273')}${FLD('Senha','••••••••','eye')}
+<span class="lnk" style="align-self:flex-end;margin:-2px 4px 4px">Esqueci minha senha</span>
+<div class="or"><i></i><span>ou</span><i></i></div>
+<div class="row" style="gap:10px">${BTN2('Google','flex:1')}${BTN2('Apple','flex:1')}</div>
+<div class="hint">${i('lock','s')}<span>Na próxima vez, tu entra com a digital ou o rosto.</span></div>
+<p class="pa tc" style="margin-top:4px">Ainda sem acesso? <b style="color:#992132">Fala com o teu gestor</b></p>
+${BTN('Entrar','','width:100%')}</div>`)}${HI(1)}</div>`;
+
+const POSTOS=[['O01','qr','Portão','Ler os ingressos na entrada'],['O03','food','Bar e loja','Fila de pedidos e entregas'],['O04','shield','Central de segurança','Pedidos de ajuda ao vivo'],['O10','grid_view','Painel do clube','Vendas, sócios e presença']];
+HF.O09=()=>`<div class="scr" style="background:#4D0F1A">${SB()}
+<div class="row sp" style="position:absolute;left:20px;right:20px;top:58px;color:#fff"><div class="row" style="gap:12px"><span class="op9-av">JS</span><div class="col"><b style="font:800 15px Montserrat">Jorge Silva</b><span style="font:500 12.5px Montserrat;opacity:.8">Equipe de jogo · Beira-Rio</span></div></div>${RB('logout',DK)}</div>
+${TT('Onde tu','trabalha hoje?','top:122px')}
+<div class="op9-list" style="top:222px">${POSTOS.map(([go,ic,t,s])=>`<div class="op9-row" data-op="${go}" role="link" tabindex="0"><span class="op9-ic">${i(ic)}</span><div class="col grow"><b>${t}</b><span>${s}</span></div><span class="op9-go">${i('chev','s')}</span></div>`).join('')}
+<p class="op9-note">${i('lock','s')}<span>Na versão final, aparecem só os postos liberados pro teu login.</span></p></div>${HI()}</div>`;
+
+const KPI=[['Check-ins','38.412','de 46.300 vendidos',83],['Vendas do dia','R$ 1,2 mi','ingressos, bar e loja',0],['Pedidos no bar','4.210','12 min de espera média',0],['Sócios em dia','91.768','de 126.947',72]];
+const PORT=[['Portão 3',72],['Portão 5',88],['Portão 7',94],['Portão 8',61],['Portão 10',45]];
+const VEND=[['Ingresso · Inf. Norte','R$ 60'],['Camisa I 2026','R$ 349'],['Combo bar','R$ 42'],['Vaga A','R$ 40']];
+HF.O10=()=>`<div class="scr" style="background:#4D0F1A">${SB()}
+<div class="row sp" style="position:absolute;left:20px;right:20px;top:58px">${RB('back',DK)}<span class="tag wh"><i></i>Ao vivo</span></div>
+${TT('Painel','do clube','top:122px')}
+${SHEET(226,`<div class="col op10" style="padding:28px 20px 0;gap:14px">
+<div class="row sp" style="gap:10px"><div class="col"><span class="pa">Dia de jogo · hoje, 18h30</span><b class="op10-jg">Inter x Minuano</b></div>${TAG('Portões abertos','rd')}</div>
+<div class="op10-kpis">${KPI.map(([a,b,c,p])=>`<div class="op10-kpi"><span>${a}</span><b>${b}</b><small>${c}</small>${p?`<div class="pbar"><i style="width:${p}%"></i></div>`:''}</div>`).join('')}</div>
+<div class="op10-pnl"><b class="ln">Entradas por portão</b>${PORT.map(([p,v])=>`<div class="op10-hb"><span>${p}</span><div class="pbar"><i style="width:${v}%"></i></div><b>${v}%</b></div>`).join('')}</div>
+<div class="op10-pnl"><b class="ln">Últimas vendas</b>${VEND.map(([a,b])=>`<div class="row sp op10-tr"><span>${a}</span><b>${b}</b></div>`).join('')}</div>
+<p class="op9-note dk">${i('pc','s')}<span>No computador, o mesmo painel abre pela web, com o mesmo login.</span></p>
+</div>`)}${HI()}</div>`;
+
+window.R13L({O07:[['Entrar','O08']],O08:[['@[data-ic=back]','O07']],O09:[['@[data-op=O01]','O01'],['@[data-op=O03]','O03'],['@[data-op=O04]','O04'],['@[data-op=O10]','O10']],O10:[['@[data-ic=back]','back']]});
+
+const A=window.AP;if(!A||!A.ctl)return;
+const {ctl,on,btnByText,busy,toast,nav,save}=A;
+/* entrar: qualquer login entra (simulado) e vai pra escolha do posto */
+ctl('O08',el=>{const entrar=b=>busy(b,A.API&&A.API.entrar?A.API.entrar():Promise.resolve()).then(()=>{A.st.logged=true;save();nav('O09',{root:true})});
+ ['Entrar','Google','Apple'].forEach(t=>on(btnByText(el,t),entrar));
+ const es=[...el.querySelectorAll('.lnk')].find(x=>x.textContent.includes('Esqueci'));if(es)es.addEventListener('click',e=>{e.stopPropagation();toast('A troca de senha é com a TI do clube. Fala com o teu gestor.')});});
+/* sair do posto: volta pra abertura */
+ctl('O09',el=>{const b=el.querySelector('[data-ic=logout]');if(b){b.setAttribute('role','button');b.setAttribute('aria-label','Sair');b.tabIndex=0;b.addEventListener('click',e=>{e.stopPropagation();A.st.logged=false;save();nav('O07',{root:true})})}});
+/* nos postos, voltar leva pra escolha do posto */
+ctl('O01,O03,O04',el=>{const b=el.querySelector('[data-ic=back]');if(!b)return;b.addEventListener('click',e=>{if(A.cur!=='O09'&&window.APP_OP){e.stopPropagation();nav('O09',{root:true})}},true)});
+})();
