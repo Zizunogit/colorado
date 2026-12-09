@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Inter+ · app navegável: junta fonte/src em index.html na raiz do repositório (img, manifest e ícones já ficam na raiz)."""
+"""Inter+ (app do torcedor): junta fonte/src em torcedor/index.html (manifest, ícones e img/ já ficam em torcedor/)."""
 import os,shutil,json,sys
 R=os.path.dirname(os.path.abspath(__file__)); S=lambda p:open(os.path.join(R,'src',p),encoding='utf-8').read()
-D=os.path.dirname(R)  # raiz do repositório (fonte/ fica dentro dela)
+D=os.path.join(os.path.dirname(R),'torcedor')  # pasta do app do torcedor na raiz do repositório
 html=f'''<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
