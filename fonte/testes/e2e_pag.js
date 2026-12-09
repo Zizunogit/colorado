@@ -1,6 +1,6 @@
 // Teste ponta a ponta do pagamento único : node fonte/testes/e2e_pag.js [porta]
 const {chromium}=require('playwright');const http=require('http'),fs=require('fs'),path=require('path');
-const port=+(process.argv[2]||8090),root=require('path').join(__dirname,'..','..');
+const port=+(process.argv[2]||8090),root=require('path').join(__dirname,'..','..','torcedor');
 const types={'.html':'text/html','.jpg':'image/jpeg','.png':'image/png','.webp':'image/webp'};
 const srv=http.createServer((q,r)=>{let f=path.join(root,decodeURIComponent(q.url.split('?')[0]));if(f.endsWith('/'))f+='index.html';fs.readFile(f,(e,d)=>{if(e){r.writeHead(404);r.end();return}r.writeHead(200,{'content-type':types[path.extname(f)]||'application/octet-stream'});r.end(d)})}).listen(port);
 let ok=0,falhas=[];const t=(c,m)=>{if(c){ok++;console.log('  ok',m)}else{falhas.push(m);console.log('  FALHOU',m)}};

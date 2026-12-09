@@ -5,7 +5,7 @@
 // --todas: lista também a posição do botão principal em todas as telas que têm um (inventário).
 const {chromium}=require('playwright');const http=require('http'),fs=require('fs'),path=require('path');
 const args=process.argv.slice(2).filter(a=>!a.startsWith('--')),todas=process.argv.includes('--todas');
-const port=+(args[0]||9186),root=path.resolve(args[1]||path.join(__dirname,'..','..'));
+const port=+(args[0]||9186),root=path.resolve(args[1]||path.join(__dirname,'..','..','torcedor'));
 const types={'.html':'text/html','.jpg':'image/jpeg','.png':'image/png','.webp':'image/webp','.svg':'image/svg+xml'};
 const srv=http.createServer((q,r)=>{let f=path.join(root,decodeURIComponent(q.url.split('?')[0]));if(f.endsWith('/'))f+='index.html';fs.readFile(f,(e,d)=>{if(e){r.writeHead(404);r.end();return}r.writeHead(200,{'content-type':types[path.extname(f)]||'application/octet-stream'});r.end(d)})}).listen(port);
 /* fluxos: [nome, conta nova?, passos]. Cada passo é o ID da tela. */

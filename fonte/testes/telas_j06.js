@@ -3,7 +3,7 @@
 // arrastar com mouse e com o dedo (toque de verdade, via CDP), arrasto curto que não troca, arrasto vertical que não troca,
 // pontinhos, setas do teclado, toque no ingresso abrindo o QR do mesmo ingresso, e "reduzir movimento" (troca sem animação).
 const {chromium}=require('playwright');const http=require('http');const fs=require('fs');const path=require('path');
-const port=+(process.argv[2]||9191);const dir=path.resolve(process.argv[3]||path.join(__dirname,'..','..'));
+const port=+(process.argv[2]||9191);const dir=path.resolve(process.argv[3]||path.join(__dirname,'..','..','torcedor'));
 const types={'.html':'text/html','.jpg':'image/jpeg','.png':'image/png','.webp':'image/webp','.json':'application/json'};
 let srv=null;
 const sobe=()=>new Promise(r=>{srv=http.createServer((q,s)=>{let f=path.join(dir,decodeURIComponent(q.url.split('?')[0]));fs.readFile(f,(e,d)=>{if(e){s.writeHead(404);s.end();return}s.writeHead(200,{'content-type':types[path.extname(f)]||'application/octet-stream'});s.end(d)})});srv.on('error',()=>{srv=null;r()});srv.listen(port,r)});

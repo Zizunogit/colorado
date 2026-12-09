@@ -1,4 +1,4 @@
-// Rodada 13: as entradas e os fluxos das 19 telas novas. node fonte/testes/e2e_r13.js [porta]
+// Rodada 13: as entradas e os fluxos das 19 telas novas. node fonte/testes/e2e_r13.js [porta] [porta de novo pra testar também a Operação]
 const {chromium}=require('playwright');
 const PORT=process.argv[2]||8080;
 (async()=>{const b=await chromium.launch();
@@ -10,13 +10,15 @@ const H=()=>p.evaluate(()=>location.hash.slice(1));
 const tap=async(sel,txt)=>{const l=txt?cur().locator(sel,{hasText:txt}):cur().locator(sel);await l.first().click();await p.waitForTimeout(550)};
 const go=async id=>{await p.evaluate(id=>AP.nav(id,{root:true}),id);await p.waitForTimeout(500)};
 let f=0;const ok=(c,m)=>{if(!c)f++;console.log((c?'OK  ':'FALHOU ')+m)};
-await p.goto(`http://localhost:${PORT}/index.html`);await p.evaluate(()=>{localStorage.clear()});await p.reload();await p.evaluate(()=>{AP.st.logged=true;AP.st.adversario='min';AP.save()});await p.reload();await p.waitForTimeout(600);
+await p.goto(`http://localhost:${PORT}/torcedor/index.html`);await p.evaluate(()=>{localStorage.clear()});await p.reload();await p.evaluate(()=>{AP.st.logged=true;AP.st.adversario='min';AP.save()});await p.reload();await p.waitForTimeout(600);
 // d1
 await go('S08');await tap('.wr6-ch','Chapa 2');ok(await H()==='S10','S08 → S10 (Chapa 2)');
 ok((await p.evaluate(()=>AP.st.ds13.chapa))===2,'S10 abre na Chapa 2');
 await tap('.chip','Chapa 1');ok((await p.evaluate(()=>AP.st.ds13.chapa))===1&&await H()==='S10','troca pra Chapa 1 na mesma tela');
 await go('A01');await tap('.chip','Documentos');ok(await H()==='A08','A01 → A08');
-await go('O01');await tap('.btn','Digitar código');ok(await H()==='O06','O01 → O06');
+/* v1.18: a operação virou app separado (operacao/index.html) — O01 → O06 é testado lá (porta do app de operação no 2º argumento) */
+const OP_PORT=process.argv[3];if(OP_PORT){const p2=await ctx.newPage();await p2.route(/fonts\.(googleapis|gstatic)/,r=>r.abort());await p2.goto(`http://localhost:${OP_PORT}/operacao/index.html`);await p2.evaluate(()=>{localStorage.clear()});await p2.reload();await p2.evaluate(()=>{AP.st.logged=true;AP.save()});await p2.reload();await p2.waitForTimeout(500);
+ await p2.evaluate(()=>AP.nav('O01',{root:true}));await p2.waitForTimeout(500);await p2.locator('#vp > .hfz').last().locator('.btn',{hasText:'Digitar código'}).first().click();await p2.waitForTimeout(550);ok(await p2.evaluate(()=>location.hash.slice(1))==='O06','Operação: O01 → O06');await p2.close()}
 // d2
 await go('L05');await tap('.ux-or','102.587');ok(await H()==='L07','L05 → L07');
 ok((await cur().textContent()).includes('Camisa I 2026'),'L07 lista os produtos no topo');

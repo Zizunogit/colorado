@@ -4,7 +4,7 @@ const PORT=process.argv[2]||8080;
 (async()=>{const b=await chromium.launch();
 for(const mode of ['touch','mouse']){
 const ctx=await b.newContext(mode==='touch'?{...devices['iPhone 13']}:{viewport:{width:390,height:844}});const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
-await p.goto(`http://localhost:${PORT}/index.html`);await p.evaluate(()=>{localStorage.clear()});await p.reload();await p.evaluate(()=>{AP.st.logged=true;AP.save()});await p.reload();await p.waitForTimeout(500);
+await p.goto(`http://localhost:${PORT}/torcedor/index.html`);await p.evaluate(()=>{localStorage.clear()});await p.reload();await p.evaluate(()=>{AP.st.logged=true;AP.save()});await p.reload();await p.waitForTimeout(500);
 await p.evaluate(()=>AP.nav('J08',{root:true}));await p.waitForTimeout(800);
 const st=()=>p.evaluate(()=>{const el=[...document.querySelector('#vp').children].pop();const kv=[...el.querySelectorAll('.ux-kv2 b')].map(x=>x.textContent);return {cur:AP.cur,nome:kv[2],ing:kv[3],lit:!!el.querySelector('.ap-bright')}});
 console.log(mode,'inicio',JSON.stringify(await st()));

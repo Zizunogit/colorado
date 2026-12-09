@@ -4,7 +4,7 @@
 // Também confere o mesmo com a barra do botão presa embaixo (.ap-cta, .ux-bar, .ds-bar, .ui-bag, .ui13-bar, .ux12-bar) nas telas sem menu.
 // Sai com código 1 se alguma tela falhar.
 const {chromium}=require('playwright');const http=require('http'),fs=require('fs'),path=require('path');
-const port=+(process.argv[2]||9184),root=path.resolve(process.argv[3]||path.join(__dirname,'..','..')),only=process.argv[4];
+const port=+(process.argv[2]||9184),root=path.resolve(process.argv[3]||path.join(__dirname,'..','..','torcedor')),only=process.argv[4];
 const types={'.html':'text/html','.jpg':'image/jpeg','.png':'image/png','.webp':'image/webp','.svg':'image/svg+xml'};
 const srv=http.createServer((q,r)=>{let f=path.join(root,decodeURIComponent(q.url.split('?')[0]));if(f.endsWith('/'))f+='index.html';fs.readFile(f,(e,d)=>{if(e){r.writeHead(404);r.end();return}r.writeHead(200,{'content-type':types[path.extname(f)]||'application/octet-stream'});r.end(d)})}).listen(port);
 const BARRA='.ap-cta,.ux-bar,.ds-bar,.ui-bag,.ui13-bar,.ux12-bar';

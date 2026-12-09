@@ -5,7 +5,7 @@ const fs=require('fs');fs.mkdirSync(out,{recursive:true});
 const b=await chromium.launch();const mob=W<600;
 const ctx=await b.newContext({viewport:{width:W,height:Hh},deviceScaleFactor:1,hasTouch:mob,isMobile:mob});
 const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));p.on('console',m=>{if(m.type()==='error'&&!/fonts/.test(m.text()))errs.push(m.text())});
-await p.goto('http://localhost:'+(process.env.PORT||8080)+'/index.html');await p.waitForTimeout(800);
+await p.goto('http://localhost:'+(process.env.PORT||8080)+'/torcedor/index.html');await p.waitForTimeout(800);
 await p.evaluate(()=>{AP.st.logged=true;AP.save()});
 const ids=idsArg?idsArg.split(','):await p.evaluate(()=>SCREENS.map(s=>s.id));
 for(const id of ids){await p.evaluate(id=>AP.nav(id),id);await p.waitForTimeout(380);
